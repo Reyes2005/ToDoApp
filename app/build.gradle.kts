@@ -23,8 +23,8 @@ android {
         applicationId = "net.delraf.recuerdame"
         minSdk = 24
         targetSdk = 35
-        versionCode = 4
-        versionName = "2.0.2"
+        versionCode = 5
+        versionName = "2.0.21"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "BASE_SERVER_URL", "\"https://delraf.net/apps/recuerdame/\"")

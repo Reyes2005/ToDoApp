@@ -1,4 +1,4 @@
-# Especificaciones Técnicas, Requerimientos y Librerías — RecuerdaME v2.0.2
+# Especificaciones Técnicas, Requerimientos y Librerías — RecuerdaME v2.0.21
 
 Este documento detalla los requisitos del entorno de desarrollo, las librerías utilizadas en `app/build.gradle.kts`, la configuración de compilación Release con R8 y los comandos para probar y empaquetar la aplicación.
 
@@ -63,7 +63,7 @@ Este documento detalla los requisitos del entorno de desarrollo, las librerías 
    ```powershell
    .\gradlew.bat assembleRelease
    ```
-   El APK resultante se genera en `app/build/outputs/apk/release/app-release.apk` y se distribuye en la raíz del repositorio como `RecuerdaME-v2.0.2.apk`.
+   El APK resultante se genera en `app/build/outputs/apk/release/app-release.apk` y se distribuye en la raíz del repositorio como `RecuerdaME-v2.0.21.apk`.
    > Si se compila en una máquina nueva sin `keystore.properties` ni `recuerdame-release.jks`, Gradle aplica automáticamente un respaldo con firma `debug` local para no bloquear al equipo.
 3. **Instalar directamente en un dispositivo Android conectado por USB (ADB)**:
    ```powershell

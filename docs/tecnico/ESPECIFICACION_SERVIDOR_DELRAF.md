@@ -1,4 +1,4 @@
-# Especificación Técnica del Servidor (`delraf.net`) — RecuerdaME v2.0.2
+# Especificación Técnica del Servidor (`delraf.net`) — RecuerdaME v2.0.21
 
 Este documento especifica exactamente los archivos, rutas, esquemas JSON, formatos Markdown y escenarios de prueba que deben desplegarse en el servidor **`delraf.net`** para distribuir las actualizaciones y avisos de la aplicación.
 
@@ -20,8 +20,8 @@ Estructura recomendada dentro del servidor web (Nginx / Apache / hosting estáti
 ├── changelog.md                    # Historial acumulativo de novedades en Markdown (renderizado a Web)
 ├── motd.json                       # Mensaje del Día para los usuarios
 └── releases/
-    ├── RecuerdaME-v2.0.0.apk       # Versión anterior (opcional para historial)
-    └── RecuerdaME-v2.0.2.apk       # Paquete APK instalable actual (firmado con llave Release)
+    ├── RecuerdaME-v2.0.2.apk       # Versión anterior (opcional para historial)
+    └── RecuerdaME-v2.0.21.apk      # Paquete APK instalable actual (firmado con llave Release)
 ```
 
 > **Requisito HTTPS**: Android 9+ bloquea tráfico HTTP en texto plano por defecto (`usesCleartextTraffic=false`). Todo el contenido bajo `https://delraf.net/apps/recuerdame/` debe servirse mediante **HTTPS válido**.
@@ -32,17 +32,17 @@ Estructura recomendada dentro del servidor web (Nginx / Apache / hosting estáti
 
 ### 2.1. `update.json` (`https://delraf.net/apps/recuerdame/update.json`)
 
-Configuración lista para desplegar **RecuerdaME v2.0.2** (`versionCode = 4`):
+Configuración lista para desplegar **RecuerdaME v2.0.21** (`versionCode = 5`):
 
 ```json
 {
   "enabled": true,
   "disabledMessage": "",
-  "latestVersionCode": 4,
-  "latestVersionName": "2.0.2",
+  "latestVersionCode": 5,
+  "latestVersionName": "2.0.21",
   "minSupportedVersionCode": 1,
-  "apkUrl": "https://delraf.net/apps/recuerdame/releases/RecuerdaME-v2.0.2.apk",
-  "sha256": "2fe52b8079b211015fb4df415250b00596928c463f2e0b08c6556ebab57777a9",
+  "apkUrl": "https://delraf.net/apps/recuerdame/releases/RecuerdaME-v2.0.21.apk",
+  "sha256": "ffd69ddcb173d8dae21bc20a80917004b2b455654e5422dd4487ce82d2228d84",
   "changelogUrl": "https://delraf.net/apps/recuerdame/changelog.md",
   "releaseDate": "2026-12-01",
   "isMandatory": false
@@ -51,8 +51,8 @@ Configuración lista para desplegar **RecuerdaME v2.0.2** (`versionCode = 4`):
 
 **Descripción de campos:**
 * `enabled` *(boolean, opcional, default `true`)*: Si se establece en `false`, la app interpreta que el servicio de actualizaciones fue deshabilitado intencionalmente y muestra `disabledMessage` sin tratarlo como fallo técnico.
-* `latestVersionCode` *(int, obligatorio)*: Código numérico entero (`versionCode` en Gradle). La app muestra actualización disponible cuando `latestVersionCode > BuildConfig.VERSION_CODE` (en `v2.0.2` vale `4`).
-* `latestVersionName` *(string, obligatorio)*: Nombre legible de versión (ej. `"2.0.2"`).
+* `latestVersionCode` *(int, obligatorio)*: Código numérico entero (`versionCode` en Gradle). La app muestra actualización disponible cuando `latestVersionCode > BuildConfig.VERSION_CODE` (en `v2.0.21` vale `5`).
+* `latestVersionName` *(string, obligatorio)*: Nombre legible de versión (ej. `"2.0.21"`).
 * `minSupportedVersionCode` *(int, opcional)*: Versión mínima recomendada.
 * `apkUrl` *(string, obligatorio)*: URL absoluta o relativa a la ruta base desde donde descargar el `.apk`.
 * `sha256` *(string, opcional)*: Hash SHA-256 en minúsculas del APK de verificación.
@@ -62,7 +62,7 @@ Configuración lista para desplegar **RecuerdaME v2.0.2** (`versionCode = 4`):
 
 **Cómo calcular el SHA-256 antes de subir un nuevo APK al servidor:**
 ```powershell
-Get-FileHash .\RecuerdaME-v2.0.2.apk -Algorithm SHA256
+Get-FileHash .\RecuerdaME-v2.0.21.apk -Algorithm SHA256
 ```
 
 ---
@@ -75,6 +75,12 @@ La aplicación descarga este archivo como texto Markdown, lo procesa con CommonM
 # Historial de Novedades — RecuerdaME
 
 Aquí puedes consultar todas las mejoras, correcciones y nuevas funciones que llegan en cada versión de **RecuerdaME**, ordenadas de la más reciente a la primera.
+
+---
+
+## Versión 2.0.21 *(1 de diciembre de 2026)*
+* **Recordatorios siempre hacia adelante**: El calendario y el selector de hora ahora solo permiten elegir fechas y horarios a partir del momento actual, evitando programar alertas en el pasado por error.
+* **Validación inmediata y clara**: Tanto en recordatorios únicos como periódicos, la aplicación te avisa al instante si la hora elegida ya pasó antes de guardar.
 
 ---
 
@@ -173,8 +179,8 @@ Una vez publicados los archivos en `delraf.net`, ejecutar la siguiente matriz de
 
 | Escenario | Cómo simularlo en servidor / dispositivo | Comportamiento esperado en RecuerdaME |
 | :--- | :--- | :--- |
-| **1. Versión al día** | `latestVersionCode: 4` en `update.json` (con `v2.0.2` instalada) | Al pulsar *"Buscar actualizaciones y ver novedades"* muestra *"RecuerdaME está al día"* + changelog web acumulativo. |
-| **2. Actualización disponible** | `latestVersionCode: 5` en `update.json` (o probar desde `v2.0.0` / `v2.0.1` apuntando a `v2.0.2`) | Aparece insignia de actualización en barra superior, muestra el changelog web y el botón *"Descargar actualización"* abre `apkUrl` en el navegador del dispositivo. |
+| **1. Versión al día** | `latestVersionCode: 5` en `update.json` (con `v2.0.21` instalada) | Al pulsar *"Buscar actualizaciones y ver novedades"* muestra *"RecuerdaME está al día"* + changelog web acumulativo. |
+| **2. Actualización disponible** | `latestVersionCode: 6` en `update.json` (o probar desde `v2.0.2` apuntando a `v2.0.21`) | Aparece insignia de actualización en barra superior, muestra el changelog web y el botón *"Descargar actualización"* abre `apkUrl` en el navegador del dispositivo. |
 | **3. Sin conexión a Internet** | Activar Modo Avión en el teléfono | Muestra *"No tienes conexión a Internet en este momento..."* y botón Reintentar; las tareas offline siguen intactas. |
 | **4. Recurso deshabilitado (JSON)** | Poner `"enabled": false` en `update.json` o `motd.json` | Muestra mensaje de servicio pausado temporalmente sin error técnico. |
 | **5. Error HTTP 403 (Acceso denegado)** | Cambiar permisos `chmod 000` o bloquear acceso en Nginx/Apache | La app informa *"Este contenido no está disponible en este momento (Error 403)..."*. |

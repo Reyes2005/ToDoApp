@@ -1,4 +1,4 @@
-# Manual Técnico y Guía de Desarrollo — RecuerdaME v2.0.2
+# Manual Técnico y Guía de Desarrollo — RecuerdaME v2.0.21
 
 Este documento explica **cómo funciona internamente RecuerdaME**, qué tecnologías implementa y cómo se estructuran sus patrones de diseño para facilitar el mantenimiento por todo el equipo.
 

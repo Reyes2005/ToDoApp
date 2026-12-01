@@ -4,6 +4,12 @@ Aquí puedes consultar todas las mejoras, correcciones y nuevas funciones que ll
 
 ---
 
+## Versión 2.0.21 *(1 de diciembre de 2026)*
+* **Recordatorios siempre hacia adelante**: El calendario y el selector de hora ahora solo permiten elegir fechas y horarios a partir del momento actual, evitando programar alertas en el pasado por error.
+* **Validación inmediata y clara**: Tanto en recordatorios únicos como periódicos, la aplicación te avisa al instante si la hora elegida ya pasó antes de guardar.
+
+---
+
 ## Versión 2.0.2 *(30 de noviembre de 2026)*
 * **Copias de seguridad mucho más simples y confiables**: Ahora tu copia se guarda en un único archivo portable fácil de respaldar y enviar, sin que tu teléfono intente descomprimirlo o bloquearlo.
 * **Importación compatible al instante**: Al elegir tu archivo para restaurar, RecuerdaME valida automáticamente su compatibilidad —aceptando tanto copias nuevas como copias `.zip` de versiones anteriores— y permite importar en un toque.
