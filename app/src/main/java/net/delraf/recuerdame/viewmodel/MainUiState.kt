@@ -4,7 +4,6 @@ import net.delraf.recuerdame.backup.ParsedBackupPackage
 import net.delraf.recuerdame.data.local.AppSettings
 import net.delraf.recuerdame.data.local.RecurrenceType
 import net.delraf.recuerdame.data.local.TaskEntity
-import net.delraf.recuerdame.data.remote.ApkDownloadState
 import net.delraf.recuerdame.data.remote.MotdInfo
 import net.delraf.recuerdame.data.remote.UpdateCheckPayload
 
@@ -60,7 +59,6 @@ data class MainUiState(
     // Actualizaciones y changelog web
     val updateCheckState: UpdateCheckUiState = UpdateCheckUiState.Idle,
     val isUpdateDialogVisible: Boolean = false,
-    val apkDownloadState: ApkDownloadState = ApkDownloadState.Idle,
 
     // Mensaje del Día (MOTD)
     val motdBanner: MotdInfo? = null,

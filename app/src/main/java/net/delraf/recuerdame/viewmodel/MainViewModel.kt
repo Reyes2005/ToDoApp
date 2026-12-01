@@ -21,7 +21,6 @@ import net.delraf.recuerdame.data.local.SettingsRepository
 import net.delraf.recuerdame.data.local.TaskEntity
 import net.delraf.recuerdame.data.local.TaskRepository
 import net.delraf.recuerdame.data.local.ThemeMode
-import net.delraf.recuerdame.data.remote.ApkDownloadState
 import net.delraf.recuerdame.data.remote.DelrafApiClient
 import net.delraf.recuerdame.data.remote.MotdDisplayMode
 import net.delraf.recuerdame.data.remote.MotdPolicy
@@ -29,7 +28,6 @@ import net.delraf.recuerdame.data.remote.ServerResult
 import net.delraf.recuerdame.data.remote.UpdateRepository
 import net.delraf.recuerdame.reminders.RecurrenceCalculator
 import net.delraf.recuerdame.reminders.ReminderScheduler
-import java.io.File
 import java.io.InputStream
 import java.io.OutputStream
 
@@ -369,8 +367,7 @@ class MainViewModel(
                 _uiState.update {
                     it.copy(
                         isUpdateDialogVisible = true,
-                        updateCheckState = UpdateCheckUiState.Loading,
-                        apkDownloadState = ApkDownloadState.Idle
+                        updateCheckState = UpdateCheckUiState.Loading
                     )
                 }
             }
@@ -416,40 +413,7 @@ class MainViewModel(
 
     fun dismissUpdateDialog() {
         _uiState.update {
-            it.copy(
-                isUpdateDialogVisible = false,
-                apkDownloadState = ApkDownloadState.Idle
-            )
-        }
-    }
-
-    fun downloadUpdateApk(destinationFile: File, onReadyToInstall: (File) -> Unit) {
-        val availableState = _uiState.value.updateCheckState as? UpdateCheckUiState.Available ?: return
-        val updateInfo = availableState.payload.updateInfo
-
-        viewModelScope.launch {
-            _uiState.update { it.copy(apkDownloadState = ApkDownloadState.Downloading(0)) }
-            val result = apiClient.downloadApk(
-                apkUrl = updateInfo.apkUrl,
-                destinationFile = destinationFile,
-                expectedSha256 = updateInfo.sha256,
-                onProgress = { pct ->
-                    _uiState.update { it.copy(apkDownloadState = ApkDownloadState.Downloading(pct)) }
-                }
-            )
-            when (result) {
-                is ServerResult.Success -> {
-                    _uiState.update {
-                        it.copy(apkDownloadState = ApkDownloadState.Downloaded(result.data.absolutePath))
-                    }
-                    onReadyToInstall(result.data)
-                }
-                else -> {
-                    _uiState.update {
-                        it.copy(apkDownloadState = ApkDownloadState.Failed(result.toUserMessage()))
-                    }
-                }
-            }
+            it.copy(isUpdateDialogVisible = false)
         }
     }
 
@@ -615,6 +579,10 @@ class MainViewModel(
 
     fun dismissLegalDocument() {
         _uiState.update { it.copy(visibleLegalDocument = null) }
+    }
+
+    fun reportUserMessage(message: String) {
+        _uiState.update { it.copy(userMessage = message) }
     }
 
     fun clearUserMessage() {

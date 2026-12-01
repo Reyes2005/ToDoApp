@@ -23,6 +23,7 @@ local.properties
 *.idsig
 *.keystore
 *.jks
+keystore.properties
 *.log
 *.hprof
 output-metadata.json
@@ -35,3 +36,7 @@ Desktop.ini
 *.swp
 *.bak
 *.tmp
+
+# Credenciales locales de despliegue
+.env
+.env.deploy

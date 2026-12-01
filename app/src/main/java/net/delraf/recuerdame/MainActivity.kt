@@ -17,7 +17,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.core.content.FileProvider
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -33,12 +32,11 @@ import net.delraf.recuerdame.ui.screens.SettingsScreen
 import net.delraf.recuerdame.ui.theme.RecuerdaMeTheme
 import net.delraf.recuerdame.viewmodel.MainViewModel
 import net.delraf.recuerdame.viewmodel.MainViewModelFactory
-import java.io.File
 
 /**
  * Actividad principal de RecuerdaME.
  * Integra Splash Screen oficial, navegación entre Inicio y Configuración,
- * selector de archivos SAF para respaldos e instalación de actualizaciones APK.
+ * selector de archivos SAF para copias de seguridad y enlace de actualizaciones.
  */
 class MainActivity : ComponentActivity() {
 
@@ -161,14 +159,7 @@ class MainActivity : ComponentActivity() {
                 if (uiState.isUpdateDialogVisible) {
                     UpdateDialog(
                         updateState = uiState.updateCheckState,
-                        downloadState = uiState.apkDownloadState,
                         onRetry = { viewModel.checkForUpdates(openDialog = true, isDarkTheme = isDark) },
-                        onDownloadAndInstall = {
-                            val targetFile = File(cacheDir, "updates/RecuerdaME-update.apk")
-                            viewModel.downloadUpdateApk(targetFile) { downloadedFile ->
-                                launchApkInstaller(downloadedFile)
-                            }
-                        },
                         onOpenApkUrlInBrowser = { url ->
                             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
                         },
@@ -198,29 +189,6 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
-    }
-
-    private fun launchApkInstaller(apkFile: File) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !packageManager.canRequestPackageInstalls()) {
-            val permIntent = Intent(
-                Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
-                Uri.parse("package:$packageName")
-            )
-            startActivity(permIntent)
-            return
-        }
-
-        val apkUri = FileProvider.getUriForFile(
-            this,
-            "${BuildConfig.APPLICATION_ID}.fileprovider",
-            apkFile
-        )
-        val installIntent = Intent(Intent.ACTION_VIEW).apply {
-            setDataAndType(apkUri, "application/vnd.android.package-archive")
-            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        }
-        startActivity(installIntent)
     }
 
     private fun openAppNotificationOrAlarmSettings() {

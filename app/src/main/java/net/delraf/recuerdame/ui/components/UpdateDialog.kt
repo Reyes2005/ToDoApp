@@ -2,9 +2,7 @@ package net.delraf.recuerdame.ui.components
 
 import android.annotation.SuppressLint
 import android.webkit.WebView
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -15,16 +13,13 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CheckCircleOutline
 import androidx.compose.material.icons.outlined.CloudOff
-import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.OpenInBrowser
 import androidx.compose.material.icons.outlined.SystemUpdate
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -34,16 +29,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import net.delraf.recuerdame.BuildConfig
-import net.delraf.recuerdame.data.remote.ApkDownloadState
 import net.delraf.recuerdame.viewmodel.UpdateCheckUiState
 
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
 fun UpdateDialog(
     updateState: UpdateCheckUiState,
-    downloadState: ApkDownloadState,
     onRetry: () -> Unit,
-    onDownloadAndInstall: () -> Unit,
     onOpenApkUrlInBrowser: (String) -> Unit,
     onDismiss: () -> Unit
 ) {
@@ -135,53 +127,6 @@ fun UpdateDialog(
                         }
                         Spacer(modifier = Modifier.height(10.dp))
                         ChangelogWebView(htmlContent = updateState.payload.changelogHtml)
-
-                        when (downloadState) {
-                            is ApkDownloadState.Downloading -> {
-                                Spacer(modifier = Modifier.height(12.dp))
-                                LinearProgressIndicator(
-                                    progress = { downloadState.progressPercent / 100f },
-                                    modifier = Modifier.fillMaxWidth()
-                                )
-                                Spacer(modifier = Modifier.height(4.dp))
-                                Text(
-                                    text = "Descargando actualización: ${downloadState.progressPercent}%",
-                                    style = MaterialTheme.typography.labelMedium
-                                )
-                            }
-                            is ApkDownloadState.Failed -> {
-                                Spacer(modifier = Modifier.height(10.dp))
-                                Text(
-                                    text = downloadState.errorMessage,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.error
-                                )
-                            }
-                            is ApkDownloadState.Downloaded -> {
-                                Spacer(modifier = Modifier.height(10.dp))
-                                Text(
-                                    text = "¡Listo! Abriendo el instalador para actualizar RecuerdaME...",
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = MaterialTheme.colorScheme.primary
-                                )
-                            }
-                            ApkDownloadState.Idle -> Unit
-                        }
-
-                        Spacer(modifier = Modifier.height(8.dp))
-                        OutlinedButton(
-                            onClick = { onOpenApkUrlInBrowser(info.apkUrl) },
-                            shape = RoundedCornerShape(10.dp),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Icon(
-                                imageVector = Icons.Outlined.OpenInBrowser,
-                                contentDescription = null,
-                                modifier = Modifier.size(16.dp)
-                            )
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text("Descargar desde el navegador")
-                        }
                     }
                 }
             }
@@ -189,19 +134,17 @@ fun UpdateDialog(
         confirmButton = {
             when (updateState) {
                 is UpdateCheckUiState.Available -> {
-                    val isDownloading = downloadState is ApkDownloadState.Downloading
                     Button(
-                        onClick = onDownloadAndInstall,
-                        enabled = !isDownloading,
+                        onClick = { onOpenApkUrlInBrowser(updateState.payload.updateInfo.apkUrl) },
                         shape = RoundedCornerShape(10.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.Download,
+                            imageVector = Icons.Outlined.OpenInBrowser,
                             contentDescription = null,
                             modifier = Modifier.size(16.dp)
                         )
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text(if (isDownloading) "Descargando..." else "Descargar e instalar")
+                        Text("Descargar actualización")
                     }
                 }
                 is UpdateCheckUiState.Error -> {
