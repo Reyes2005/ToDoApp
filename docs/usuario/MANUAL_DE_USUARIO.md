@@ -5,7 +5,7 @@
 ---
 
 ## 1. Cómo instalar RecuerdaME en tu teléfono
-1. Descarga el archivo **`RecuerdaME-v2.0.1.apk`** en tu celular Android (funciona desde Android 7.0 en adelante).
+1. Descarga el archivo **`RecuerdaME-v2.0.2.apk`** en tu celular Android (funciona desde Android 7.0 en adelante).
 2. Toca el archivo descargado desde tus notificaciones o tu carpeta de Descargas.
 3. Si tu teléfono te pide permiso para instalar aplicaciones externas, actívalo y pulsa **Instalar**.
 4. Al abrir **RecuerdaME**, verás nuestra pantalla de bienvenida con la flor de cempasúchil. Si tu celular te pregunta si deseas permitir **notificaciones**, te recomendamos aceptar para que tus recordatorios puedan avisarte a tiempo.
@@ -45,10 +45,8 @@ Todas tus tareas viven únicamente en tu teléfono, así que si vas a cambiar de
 
 ### Restaurar tus tareas en otro teléfono
 1. En **Configuración > Copia de Seguridad**, pulsa **Restaurar**.
-2. Selecciona el archivo que guardaste anteriormente. RecuerdaME revisará que esté completo y listo para usarse.
-3. Elige cómo restaurarlo:
-   * **Combinar con mis tareas actuales**: mantiene lo que ya tienes en este teléfono y suma lo de tu copia sin duplicar tareas idénticas.
-   * **Reemplazar todo el listado**: deja exactamente las tareas que estaban en tu copia de seguridad.
+2. Elige el archivo de copia que guardaste anteriormente (RecuerdaME acepta tanto las copias nuevas en archivo único como tus copias `.zip` de versiones anteriores y verifica al instante que sea compatible).
+3. Si aún no tienes tareas en tu teléfono nuevo, pulsa **Importar** y listo; si ya tienes tareas guardadas, elige entre **Importar y combinar** o **Reemplazar mi lista actual**.
 
 ---
 

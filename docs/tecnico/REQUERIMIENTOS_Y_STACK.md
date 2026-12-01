@@ -59,11 +59,12 @@ Este documento detalla los requisitos del entorno de desarrollo, las librerías 
    ```powershell
    .\gradlew.bat testDebugUnitTest
    ```
-2. **Compilar el APK Release optimizado (R8 + reducción de recursos)**:
+2. **Compilar el APK Release optimizado (R8 + firma Release)**:
    ```powershell
    .\gradlew.bat assembleRelease
    ```
-   El APK resultante se genera en `app/build/outputs/apk/release/app-release.apk` y se distribuye en la raíz del repositorio como `RecuerdaME-v2.0.1.apk`.
+   El APK resultante se genera en `app/build/outputs/apk/release/app-release.apk` y se distribuye en la raíz del repositorio como `RecuerdaME-v2.0.2.apk`.
+   > Si se compila en una máquina nueva sin `keystore.properties` ni `recuerdame-release.jks`, Gradle aplica automáticamente un respaldo con firma `debug` local para no bloquear al equipo.
 3. **Instalar directamente en un dispositivo Android conectado por USB (ADB)**:
    ```powershell
    .\gradlew.bat installRelease

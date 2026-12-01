@@ -116,7 +116,7 @@ object BackupManager {
         }
 
         val tasksArray = root.getJSONArray("tasks")
-        val isV2Package = root.optString("app") == "RecuerdaME" || root.has("formatVersion")
+        val isV2Package = root.has("app") || root.has("formatVersion")
 
         if (isV2Package) {
             val appName = root.optString("app", "RecuerdaME")

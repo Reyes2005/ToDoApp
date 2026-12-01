@@ -4,6 +4,14 @@ Aquí puedes consultar todas las mejoras, correcciones y nuevas funciones que ll
 
 ---
 
+## Versión 2.0.2 *(30 de noviembre de 2026)*
+* **Copias de seguridad mucho más simples y confiables**: Ahora tu copia se guarda en un único archivo portable fácil de respaldar y enviar, sin que tu teléfono intente descomprimirlo o bloquearlo.
+* **Importación compatible al instante**: Al elegir tu archivo para restaurar, RecuerdaME valida automáticamente su compatibilidad —aceptando tanto copias nuevas como copias `.zip` de versiones anteriores— y permite importar en un toque.
+* **Mayor seguridad al instalar**: Eliminamos permisos innecesarios de instalación y firmamos la aplicación con su certificado propio de lanzamiento, reduciendo alertas de seguridad en los dispositivos Android.
+* **Actualizaciones más seguras**: Las descargas de nuevas versiones ahora se abren directamente desde tu navegador de confianza.
+
+---
+
 ## Versión 2.0.1 *(30 de noviembre de 2026)*
 * **Mensajes más claros y cercanos**: Renovamos los textos de Configuración, Actualizaciones, Copias de Seguridad y Mensaje del Día para que todo sea más fácil de entender.
 * **Avisos de conexión amigables**: Mejoramos las explicaciones cuando no tienes Internet o cuando el servicio de novedades está temporalmente pausado.

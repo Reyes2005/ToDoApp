@@ -16,10 +16,10 @@
 
 ## Descarga e Instalación (`.apk`)
 
-* **Paquete listo para Android 7.0+:** [`RecuerdaME-v2.0.1.apk`](./RecuerdaME-v2.0.1.apk)
-* **Versión actual:** `2.0.1` (`versionCode = 3`)
-* **Peso aproximado:** `1.96 MB` (`2,056,313 bytes`)
-* **SHA-256:** `81199541342e8788e82fbf4fa0716e14a3df01859e57e01e2e6797b2e60e9bdb`
+* **Paquete listo para Android 7.0+:** [`RecuerdaME-v2.0.2.apk`](./RecuerdaME-v2.0.2.apk)
+* **Versión actual:** `2.0.2` (`versionCode = 4`, firma Release propia)
+* **Peso aproximado:** `1.96 MB` (`2,055,661 bytes`)
+* **SHA-256:** `2fe52b8079b211015fb4df415250b00596928c463f2e0b08c6556ebab57777a9`
 
 ---
 

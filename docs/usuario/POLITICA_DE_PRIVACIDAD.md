@@ -34,7 +34,7 @@ Cuando eliges **Guardar copia** en Configuración, RecuerdaME prepara un archivo
 ### 4. ¿Para qué pide permisos la aplicación?
 * **Internet:** Únicamente para comprobar si hay mejoras disponibles y mostrar el Mensaje del Día cuando lo tengas activado.
 * **Notificaciones y recordatorios:** Para avisarte en el horario que elegiste, incluso si apagaste y volviste a prender tu celular.
-* **Instalación de aplicaciones:** Solo si tú decides descargar e instalar una nueva versión desde el avisador de actualizaciones.
+* **Actualizaciones:** Si deseas descargar e instalar una nueva versión disponible, la aplicación abre el enlace de descarga en el navegador de tu teléfono para que tú decidas si instalarla.
 
 ### 5. Tú tienes el control total
 Puedes modificar o borrar cualquier tarea cuando quieras, cambiar tus preferencias de avisos en Configuración o desinstalar la aplicación para eliminar por completo toda la información guardada en tu teléfono.

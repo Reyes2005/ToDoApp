@@ -1,4 +1,4 @@
-# Especificación Técnica del Servidor (`delraf.net`) — RecuerdaME v2.0.1
+# Especificación Técnica del Servidor (`delraf.net`) — RecuerdaME v2.0.2
 
 Este documento especifica exactamente los archivos, rutas, esquemas JSON, formatos Markdown y escenarios de prueba que deben desplegarse en el servidor **`delraf.net`** para distribuir las actualizaciones y avisos de la aplicación.
 
@@ -21,7 +21,7 @@ Estructura recomendada dentro del servidor web (Nginx / Apache / hosting estáti
 ├── motd.json                       # Mensaje del Día para los usuarios
 └── releases/
     ├── RecuerdaME-v2.0.0.apk       # Versión anterior (opcional para historial)
-    └── RecuerdaME-v2.0.1.apk       # Paquete APK instalable actual
+    └── RecuerdaME-v2.0.2.apk       # Paquete APK instalable actual (firmado con llave Release)
 ```
 
 > **Requisito HTTPS**: Android 9+ bloquea tráfico HTTP en texto plano por defecto (`usesCleartextTraffic=false`). Todo el contenido bajo `https://delraf.net/apps/recuerdame/` debe servirse mediante **HTTPS válido**.
@@ -32,17 +32,17 @@ Estructura recomendada dentro del servidor web (Nginx / Apache / hosting estáti
 
 ### 2.1. `update.json` (`https://delraf.net/apps/recuerdame/update.json`)
 
-Configuración lista para desplegar **RecuerdaME v2.0.1** (`versionCode = 3`):
+Configuración lista para desplegar **RecuerdaME v2.0.2** (`versionCode = 4`):
 
 ```json
 {
   "enabled": true,
   "disabledMessage": "",
-  "latestVersionCode": 3,
-  "latestVersionName": "2.0.1",
+  "latestVersionCode": 4,
+  "latestVersionName": "2.0.2",
   "minSupportedVersionCode": 1,
-  "apkUrl": "https://delraf.net/apps/recuerdame/releases/RecuerdaME-v2.0.1.apk",
-  "sha256": "81199541342e8788e82fbf4fa0716e14a3df01859e57e01e2e6797b2e60e9bdb",
+  "apkUrl": "https://delraf.net/apps/recuerdame/releases/RecuerdaME-v2.0.2.apk",
+  "sha256": "2fe52b8079b211015fb4df415250b00596928c463f2e0b08c6556ebab57777a9",
   "changelogUrl": "https://delraf.net/apps/recuerdame/changelog.md",
   "releaseDate": "2026-12-01",
   "isMandatory": false
@@ -51,18 +51,18 @@ Configuración lista para desplegar **RecuerdaME v2.0.1** (`versionCode = 3`):
 
 **Descripción de campos:**
 * `enabled` *(boolean, opcional, default `true`)*: Si se establece en `false`, la app interpreta que el servicio de actualizaciones fue deshabilitado intencionalmente y muestra `disabledMessage` sin tratarlo como fallo técnico.
-* `latestVersionCode` *(int, obligatorio)*: Código numérico entero (`versionCode` en Gradle). La app muestra actualización disponible cuando `latestVersionCode > BuildConfig.VERSION_CODE` (en `v2.0.1` vale `3`; en `v2.0.0` vale `2`).
-* `latestVersionName` *(string, obligatorio)*: Nombre legible de versión (ej. `"2.0.1"`).
+* `latestVersionCode` *(int, obligatorio)*: Código numérico entero (`versionCode` en Gradle). La app muestra actualización disponible cuando `latestVersionCode > BuildConfig.VERSION_CODE` (en `v2.0.2` vale `4`).
+* `latestVersionName` *(string, obligatorio)*: Nombre legible de versión (ej. `"2.0.2"`).
 * `minSupportedVersionCode` *(int, opcional)*: Versión mínima recomendada.
 * `apkUrl` *(string, obligatorio)*: URL absoluta o relativa a la ruta base desde donde descargar el `.apk`.
-* `sha256` *(string, opcional)*: Hash SHA-256 en minúsculas del APK. Si se incluye, la app verifica la integridad criptográfica del archivo descargado antes de abrir el instalador de Android.
+* `sha256` *(string, opcional)*: Hash SHA-256 en minúsculas del APK de verificación.
 * `changelogUrl` *(string, opcional)*: URL absoluta o relativa al archivo `.md` con el historial de cambios. (También puede enviarse `changelogMarkdown` embebido como respaldo si no hay URL).
 * `releaseDate` *(string, opcional)*: Fecha de publicación legible.
 * `isMandatory` *(boolean, opcional)*: Bandera informativa para indicar actualización recomendada/obligatoria.
 
 **Cómo calcular el SHA-256 antes de subir un nuevo APK al servidor:**
 ```powershell
-Get-FileHash .\RecuerdaME-v2.0.1.apk -Algorithm SHA256
+Get-FileHash .\RecuerdaME-v2.0.2.apk -Algorithm SHA256
 ```
 
 ---
@@ -75,6 +75,14 @@ La aplicación descarga este archivo como texto Markdown, lo procesa con CommonM
 # Historial de Novedades — RecuerdaME
 
 Aquí puedes consultar todas las mejoras, correcciones y nuevas funciones que llegan en cada versión de **RecuerdaME**, ordenadas de la más reciente a la primera.
+
+---
+
+## Versión 2.0.2 *(30 de noviembre de 2026)*
+* **Copias de seguridad mucho más simples y confiables**: Ahora tu copia se guarda en un único archivo portable fácil de respaldar y enviar, sin que tu teléfono intente descomprimirlo o bloquearlo.
+* **Importación compatible al instante**: Al elegir tu archivo para restaurar, RecuerdaME valida automáticamente su compatibilidad —aceptando tanto copias nuevas como copias `.zip` de versiones anteriores— y permite importar en un toque.
+* **Mayor seguridad al instalar**: Eliminamos permisos innecesarios de instalación y firmamos la aplicación con su certificado propio de lanzamiento, reduciendo alertas de seguridad en los dispositivos Android.
+* **Actualizaciones más seguras**: Las descargas de nuevas versiones ahora se abren directamente desde tu navegador de confianza.
 
 ---
 

@@ -1,4 +1,4 @@
-# Contenido para Presentación Ejecutiva — RecuerdaME v2.0.1
+# Contenido para Presentación Ejecutiva — RecuerdaME v2.0.2
 
 > **Nota:** El **Slide #1 (PORTADA)** se omite intencionalmente conforme a las indicaciones del proyecto. A continuación se entrega el contenido revisado, sin errores de ortografía y sin textos de prueba para los **Slides #2 al #8**.
 
@@ -6,15 +6,15 @@
 
 ## Slide #2. RESUMEN
 
-**Título:** **RecuerdaME 2.0.1 — Organiza tu día, recuerda lo importante**
+**Título:** **RecuerdaME 2.0.2 — Organiza tu día, recuerda lo importante**
 
 **Párrafo de lanzamiento:**
 **RecuerdaME** es una aplicación móvil para Android pensada para transformar la organización diaria de pendientes en una experiencia clara, cálida y confiable. Inspirada en la flor de cempasúchil mexicana como símbolo de memoria y acompañamiento, **RecuerdaME** te permite guardar tus tareas de forma privada en tu teléfono, programar recordatorios periódicos para tus hábitos, llevar tus pendientes a un teléfono nuevo mediante copias de seguridad, leer el Mensaje del Día y mantener la app al día con novedades integradas.
 
 **Ficha técnica rápida:**
 * **Nombre de lanzamiento:** RecuerdaME (`net.delraf.recuerdame`)
-* **Versión de lanzamiento:** `2.0.1` (`versionCode = 3`)
-* **Peso aproximado del APK:** `1.96 MB` (`2,056,313 bytes`)
+* **Versión de lanzamiento:** `2.0.2` (`versionCode = 4`)
+* **Peso aproximado del APK:** `1.96 MB` (`2,055,661 bytes`)
 * **Compatibilidad:** Dispositivos Android desde la versión 7.0 en adelante
 * **Logo oficial:** Flor de cempasúchil geométrica en tonos naranja y dorado con marca de verificación central sobre fondo morado nocturno, integrada como ícono de aplicación y pantalla de bienvenida.
 * **¿Qué ofrece al usuario?**
@@ -173,7 +173,7 @@ Las únicas consultas a Internet que realiza la aplicación sirven para revisar 
 
 ## Slide #8. DEMO (Guión de Demostración Técnica Presencial)
 
-1. **Instalación y Bienvenida (Angel):** Instalación de `RecuerdaME-v2.0.1.apk` en teléfonos Android reales, mostrando el ícono de flor de cempasúchil y la pantalla de bienvenida.
+1. **Instalación y Bienvenida (Angel):** Instalación de `RecuerdaME-v2.0.2.apk` en teléfonos Android reales, mostrando el ícono de flor de cempasúchil y la pantalla de bienvenida.
 2. **Organización, Búsqueda y Tema Claro/Oscuro (Zayda):** Alta de tarea con validación de título, uso del buscador, filtros por estado y cambio instantáneo entre Modo Claro y Modo Oscuro.
 3. **Recordatorios Periódicos en Vivo (Rodrigo):** Programación de un recordatorio periódico cercano, recepción de la alerta en la barra de notificaciones y cierre rápido con *"Marcar completada"*.
 4. **Copia de Seguridad y Persistencia (Carolina):** Cierre completo de la app y reapertura para comprobar que las tareas se conservan; guardado de una copia de seguridad y restauración (*Combinar* y *Reemplazar*) simulando un cambio de teléfono.

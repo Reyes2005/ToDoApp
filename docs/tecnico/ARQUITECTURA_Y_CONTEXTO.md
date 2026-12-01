@@ -1,7 +1,7 @@
-# Contexto Arquitectónico y Estructura del Proyecto — RecuerdaME v2.0.1
+# Contexto Arquitectónico y Estructura del Proyecto — RecuerdaME v2.0.2
 
 ## 1. Descripción General
-**RecuerdaME** (`net.delraf.recuerdame`, `versionCode = 3`, `versionName = "2.0.1"`) es una aplicación nativa para Android desarrollada en **Kotlin** con **Jetpack Compose (Material 3)**, persistencia local en **Room Database (SQLite v2)**, preferencias reactivas en **Jetpack DataStore**, recordatorios mediante **AlarmManager**, respaldos portables en paquetes **ZIP (SAF)** y sincronización de novedades, actualizaciones y Mensaje del Día (MOTD) contra el servidor **`https://delraf.net/apps/recuerdame/`**.
+**RecuerdaME** (`net.delraf.recuerdame`, `versionCode = 4`, `versionName = "2.0.2"`) es una aplicación nativa para Android desarrollada en **Kotlin** con **Jetpack Compose (Material 3)**, persistencia local en **Room Database (SQLite v2)**, preferencias reactivas en **Jetpack DataStore**, recordatorios mediante **AlarmManager**, respaldos portables en archivo único `.json` compatible con `.zip` anteriores (SAF) y sincronización de novedades, actualizaciones y Mensaje del Día (MOTD) contra el servidor **`https://delraf.net/apps/recuerdame/`**.
 
 La aplicación funciona íntegramente en modo *offline-first*: todas las tareas y recordatorios se almacenan en el dispositivo (`recuerdame_database.db`), mientras que la conexión a `delraf.net` se utiliza exclusivamente para consultar actualizaciones, renderizar el `changelog.md` como contenido web en un `WebView` seguro y mostrar avisos del Mensaje del Día según la preferencia del usuario.
 
