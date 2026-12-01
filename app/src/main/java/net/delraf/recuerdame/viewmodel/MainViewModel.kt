@@ -3,6 +3,7 @@ package net.delraf.recuerdame.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -42,7 +43,8 @@ class MainViewModel(
     private val reminderScheduler: ReminderScheduler,
     private val apiClient: DelrafApiClient,
     private val updateRepository: UpdateRepository,
-    private val autoSyncOnStart: Boolean = true
+    private val autoSyncOnStart: Boolean = true,
+    private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(MainUiState())
@@ -512,7 +514,7 @@ class MainViewModel(
 
     fun exportBackup(outputStream: OutputStream) {
         viewModelScope.launch {
-            val result = withContext(Dispatchers.IO) {
+            val result = withContext(ioDispatcher) {
                 val snapshot = repository.getAllTasksSnapshot()
                 outputStream.use { stream ->
                     BackupManager.exportToStream(snapshot, stream)
@@ -532,7 +534,7 @@ class MainViewModel(
 
     fun previewBackupImport(inputStream: InputStream) {
         viewModelScope.launch {
-            val parsed = withContext(Dispatchers.IO) {
+            val parsed = withContext(ioDispatcher) {
                 inputStream.use { BackupManager.readAndValidatePackage(it) }
             }
             parsed.onSuccess { pkg ->
