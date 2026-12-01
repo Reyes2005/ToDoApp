@@ -1,0 +1,96 @@
+package net.delraf.recuerdame.ui.components
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Restore
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import net.delraf.recuerdame.backup.ImportMode
+import net.delraf.recuerdame.backup.ParsedBackupPackage
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
+@Composable
+fun BackupImportDialog(
+    backupPackage: ParsedBackupPackage,
+    onConfirmImport: (ImportMode) -> Unit,
+    onDismiss: () -> Unit
+) {
+    val exportedDate = SimpleDateFormat("dd MMM yyyy, HH:mm", Locale("es", "MX"))
+        .format(Date(backupPackage.manifest.exportedAtMillis))
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        shape = RoundedCornerShape(22.dp),
+        icon = {
+            Icon(
+                imageVector = Icons.Outlined.Restore,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary
+            )
+        },
+        title = {
+            Text(text = "Importar respaldo de tareas")
+        },
+        text = {
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Text(
+                    text = "Paquete verificado con firma SHA-256.",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text = "• Tareas encontradas: ${backupPackage.tasks.size}\n" +
+                        "• Fecha de exportación: $exportedDate\n" +
+                        "• Generado con: ${backupPackage.manifest.appName} v${backupPackage.manifest.appVersion}",
+                    style = MaterialTheme.typography.bodyMedium
+                )
+                Spacer(modifier = Modifier.height(14.dp))
+                Text(
+                    text = "¿Cómo deseas restaurar estas tareas?",
+                    style = MaterialTheme.typography.titleMedium
+                )
+                Spacer(modifier = Modifier.height(10.dp))
+                Button(
+                    onClick = { onConfirmImport(ImportMode.MERGE) },
+                    shape = RoundedCornerShape(10.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(ImportMode.MERGE.title)
+                }
+                Spacer(modifier = Modifier.height(6.dp))
+                OutlinedButton(
+                    onClick = { onConfirmImport(ImportMode.REPLACE) },
+                    shape = RoundedCornerShape(10.dp),
+                    colors = ButtonDefaults.outlinedButtonColors(
+                        contentColor = MaterialTheme.colorScheme.error
+                    ),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(ImportMode.REPLACE.title)
+                }
+            }
+        },
+        confirmButton = {},
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text("Cancelar")
+            }
+        }
+    )
+}

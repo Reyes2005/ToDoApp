@@ -1,5 +1,6 @@
 package net.delraf.recuerdame.ui.components
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,7 +14,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AddTask
-import androidx.compose.material.icons.outlined.Checklist
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -23,26 +23,34 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import net.delraf.recuerdame.R
 import net.delraf.recuerdame.viewmodel.TaskFilter
 
 @Composable
 fun EmptyStateView(
     filter: TaskFilter,
+    hasSearchQuery: Boolean,
     onCreateTaskClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val title = when (filter) {
-        TaskFilter.ALL -> "Aún no tienes tareas en RecuerdaME"
-        TaskFilter.PENDING -> "No tienes tareas pendientes"
-        TaskFilter.COMPLETED -> "Aún no has completado tareas"
+    val title = when {
+        hasSearchQuery -> "Sin coincidencias para tu búsqueda"
+        filter == TaskFilter.ALL -> "Aún no tienes tareas en RecuerdaME"
+        filter == TaskFilter.PENDING -> "No tienes tareas pendientes"
+        filter == TaskFilter.COMPLETED -> "Aún no has completado tareas"
+        else -> "No hay recordatorios activos"
     }
 
-    val subtitle = when (filter) {
-        TaskFilter.ALL -> "Organiza tu día agregando tu primera actividad con título y descripción. Todo se guardará localmente en tu dispositivo."
-        TaskFilter.PENDING -> "¡Excelente trabajo! Has completado todas tus actividades registradas."
-        TaskFilter.COMPLETED -> "Marca tus tareas pendientes con el círculo de verificación cuando las termines."
+    val subtitle = when {
+        hasSearchQuery -> "Prueba con otra palabra clave o limpia la barra de búsqueda para ver todas tus actividades."
+        filter == TaskFilter.ALL -> "Organiza tu día con pendientes y recordatorios periódicos. Toda tu información se guarda localmente en tu dispositivo."
+        filter == TaskFilter.PENDING -> "¡Excelente avance! Completaste todas las actividades pendientes."
+        filter == TaskFilter.COMPLETED -> "Marca tus tareas con el círculo de verificación cuando las termines."
+        else -> "Activa un recordatorio por fecha u hora periódica al crear o editar una tarea."
     }
 
     Column(
@@ -54,16 +62,15 @@ fun EmptyStateView(
     ) {
         Box(
             modifier = Modifier
-                .size(92.dp)
+                .size(96.dp)
                 .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.primaryContainer),
+                .background(Color(0xFF1E1633)),
             contentAlignment = Alignment.Center
         ) {
-            Icon(
-                imageVector = Icons.Outlined.Checklist,
-                contentDescription = "Sin tareas",
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(46.dp)
+            Image(
+                painter = painterResource(id = R.drawable.ic_launcher_foreground),
+                contentDescription = "Flor de cempasúchil RecuerdaME",
+                modifier = Modifier.size(84.dp)
             )
         }
 
@@ -85,7 +92,7 @@ fun EmptyStateView(
             textAlign = TextAlign.Center
         )
 
-        if (filter == TaskFilter.ALL) {
+        if (!hasSearchQuery && (filter == TaskFilter.ALL || filter == TaskFilter.WITH_REMINDER)) {
             Spacer(modifier = Modifier.height(24.dp))
 
             Button(
@@ -101,7 +108,7 @@ fun EmptyStateView(
                     modifier = Modifier.size(18.dp)
                 )
                 Spacer(modifier = Modifier.size(8.dp))
-                Text(text = "Crear primera tarea")
+                Text(text = "Crear nueva tarea")
             }
         }
     }
