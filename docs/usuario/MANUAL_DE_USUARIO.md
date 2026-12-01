@@ -5,7 +5,7 @@
 ---
 
 ## 1. Cómo instalar RecuerdaME en tu teléfono
-1. Descarga el archivo **`RecuerdaME-v2.0.0.apk`** en tu celular Android (funciona desde Android 7.0 en adelante).
+1. Descarga el archivo **`RecuerdaME-v2.0.1.apk`** en tu celular Android (funciona desde Android 7.0 en adelante).
 2. Toca el archivo descargado desde tus notificaciones o tu carpeta de Descargas.
 3. Si tu teléfono te pide permiso para instalar aplicaciones externas, actívalo y pulsa **Instalar**.
 4. Al abrir **RecuerdaME**, verás nuestra pantalla de bienvenida con la flor de cempasúchil. Si tu celular te pregunta si deseas permitir **notificaciones**, te recomendamos aceptar para que tus recordatorios puedan avisarte a tiempo.

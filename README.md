@@ -16,9 +16,10 @@
 
 ## Descarga e Instalación (`.apk`)
 
-* **Paquete listo para Android 7.0+:** [`RecuerdaME-v2.0.0.apk`](./RecuerdaME-v2.0.0.apk)
+* **Paquete listo para Android 7.0+:** [`RecuerdaME-v2.0.1.apk`](./RecuerdaME-v2.0.1.apk)
+* **Versión actual:** `2.0.1` (`versionCode = 3`)
 * **Peso aproximado:** `1.96 MB` (`2,056,313 bytes`)
-* **SHA-256:** `f04822952124c2a557331a22d401925020953c6828c761c647fcf0bfc03339a5`
+* **SHA-256:** `81199541342e8788e82fbf4fa0716e14a3df01859e57e01e2e6797b2e60e9bdb`
 
 ---
 
@@ -26,6 +27,7 @@
 
 ### Para Usuarios (`docs/usuario/`)
 * [`docs/usuario/MANUAL_DE_USUARIO.md`](./docs/usuario/MANUAL_DE_USUARIO.md): Guía sencilla paso a paso para usar todas las funciones.
+* [`docs/usuario/CHANGELOG.md`](./docs/usuario/CHANGELOG.md): Historial acumulativo de novedades y mejoras por versión.
 * [`docs/usuario/POLITICA_DE_PRIVACIDAD.md`](./docs/usuario/POLITICA_DE_PRIVACIDAD.md): Cómo cuidamos tus datos y privacidad.
 * [`docs/usuario/TERMINOS_Y_CONDICIONES.md`](./docs/usuario/TERMINOS_Y_CONDICIONES.md): Condiciones de uso de la aplicación.
 

@@ -63,7 +63,7 @@ Este documento detalla los requisitos del entorno de desarrollo, las librerías 
    ```powershell
    .\gradlew.bat assembleRelease
    ```
-   El APK resultante se genera en `app/build/outputs/apk/release/app-release.apk` y se distribuye en la raíz del repositorio como `RecuerdaME-v2.0.0.apk`.
+   El APK resultante se genera en `app/build/outputs/apk/release/app-release.apk` y se distribuye en la raíz del repositorio como `RecuerdaME-v2.0.1.apk`.
 3. **Instalar directamente en un dispositivo Android conectado por USB (ADB)**:
    ```powershell
    .\gradlew.bat installRelease

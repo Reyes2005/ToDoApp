@@ -151,7 +151,7 @@ object BackupManager {
         return BackupManifest(
             formatVersion = json.getInt("formatVersion"),
             appName = json.optString("appName", "RecuerdaME"),
-            appVersion = json.optString("appVersion", "2.0.0"),
+            appVersion = json.optString("appVersion", BuildConfig.VERSION_NAME),
             exportedAtMillis = json.optLong("exportedAtMillis", System.currentTimeMillis()),
             taskCount = json.optInt("taskCount", 0),
             tasksSha256 = json.getString("tasksSha256")

@@ -1,6 +1,6 @@
-# Especificación Técnica del Servidor (`delraf.net`) — RecuerdaME v2.0.0
+# Especificación Técnica del Servidor (`delraf.net`) — RecuerdaME v2.0.1
 
-Este documento especifica exactamente los archivos, rutas, esquemas JSON, formatos Markdown y escenarios de prueba que deben desplegarse en el servidor **`delraf.net`** una vez concluido el desarrollo de la aplicación móvil.
+Este documento especifica exactamente los archivos, rutas, esquemas JSON, formatos Markdown y escenarios de prueba que deben desplegarse en el servidor **`delraf.net`** para distribuir las actualizaciones y avisos de la aplicación.
 
 ---
 
@@ -17,10 +17,11 @@ Estructura recomendada dentro del servidor web (Nginx / Apache / hosting estáti
 ```text
 /apps/recuerdame/
 ├── update.json                     # Descriptor de la versión más reciente
-├── changelog.md                    # Notas de cambios en Markdown (renderizado a Web en la app)
-├── motd.json                       # Mensaje del Día (MOTD) para los usuarios
+├── changelog.md                    # Historial acumulativo de novedades en Markdown (renderizado a Web)
+├── motd.json                       # Mensaje del Día para los usuarios
 └── releases/
-    └── RecuerdaME-v2.0.0.apk       # Paquete APK instalable descargable desde la app
+    ├── RecuerdaME-v2.0.0.apk       # Versión anterior (opcional para historial)
+    └── RecuerdaME-v2.0.1.apk       # Paquete APK instalable actual
 ```
 
 > **Requisito HTTPS**: Android 9+ bloquea tráfico HTTP en texto plano por defecto (`usesCleartextTraffic=false`). Todo el contenido bajo `https://delraf.net/apps/recuerdame/` debe servirse mediante **HTTPS válido**.
@@ -31,15 +32,17 @@ Estructura recomendada dentro del servidor web (Nginx / Apache / hosting estáti
 
 ### 2.1. `update.json` (`https://delraf.net/apps/recuerdame/update.json`)
 
+Configuración lista para desplegar **RecuerdaME v2.0.1** (`versionCode = 3`):
+
 ```json
 {
   "enabled": true,
   "disabledMessage": "",
   "latestVersionCode": 3,
-  "latestVersionName": "2.1.0",
+  "latestVersionName": "2.0.1",
   "minSupportedVersionCode": 1,
-  "apkUrl": "https://delraf.net/apps/recuerdame/releases/RecuerdaME-v2.1.0.apk",
-  "sha256": "REEMPLAZAR_CON_SHA256_REAL_DEL_APK",
+  "apkUrl": "https://delraf.net/apps/recuerdame/releases/RecuerdaME-v2.0.1.apk",
+  "sha256": "81199541342e8788e82fbf4fa0716e14a3df01859e57e01e2e6797b2e60e9bdb",
   "changelogUrl": "https://delraf.net/apps/recuerdame/changelog.md",
   "releaseDate": "2026-12-01",
   "isMandatory": false
@@ -48,8 +51,8 @@ Estructura recomendada dentro del servidor web (Nginx / Apache / hosting estáti
 
 **Descripción de campos:**
 * `enabled` *(boolean, opcional, default `true`)*: Si se establece en `false`, la app interpreta que el servicio de actualizaciones fue deshabilitado intencionalmente y muestra `disabledMessage` sin tratarlo como fallo técnico.
-* `latestVersionCode` *(int, obligatorio)*: Código numérico entero (`versionCode` en Gradle). La app muestra actualización disponible cuando `latestVersionCode > BuildConfig.VERSION_CODE` (actualmente `2`).
-* `latestVersionName` *(string, obligatorio)*: Nombre legible de versión (ej. `"2.1.0"`).
+* `latestVersionCode` *(int, obligatorio)*: Código numérico entero (`versionCode` en Gradle). La app muestra actualización disponible cuando `latestVersionCode > BuildConfig.VERSION_CODE` (en `v2.0.1` vale `3`; en `v2.0.0` vale `2`).
+* `latestVersionName` *(string, obligatorio)*: Nombre legible de versión (ej. `"2.0.1"`).
 * `minSupportedVersionCode` *(int, opcional)*: Versión mínima recomendada.
 * `apkUrl` *(string, obligatorio)*: URL absoluta o relativa a la ruta base desde donde descargar el `.apk`.
 * `sha256` *(string, opcional)*: Hash SHA-256 en minúsculas del APK. Si se incluye, la app verifica la integridad criptográfica del archivo descargado antes de abrir el instalador de Android.
@@ -57,37 +60,51 @@ Estructura recomendada dentro del servidor web (Nginx / Apache / hosting estáti
 * `releaseDate` *(string, opcional)*: Fecha de publicación legible.
 * `isMandatory` *(boolean, opcional)*: Bandera informativa para indicar actualización recomendada/obligatoria.
 
-**Cómo calcular el SHA-256 antes de subir el APK al servidor:**
+**Cómo calcular el SHA-256 antes de subir un nuevo APK al servidor:**
 ```powershell
-Get-FileHash .\RecuerdaME-v2.0.0.apk -Algorithm SHA256
+Get-FileHash .\RecuerdaME-v2.0.1.apk -Algorithm SHA256
 ```
 
 ---
 
-### 2.2. `changelog.md` (`https://delraf.net/apps/recuerdame/changelog.md`)
+### 2.2. `changelog.md` (`https://delraf.net/apps/recuerdame/changelog.md`) — Formato Extensible
 
-La aplicación descarga este archivo como texto Markdown, lo procesa con CommonMark (soporte de encabezados, listas, negritas, tablas GFM, citas, código y tachado) y lo renderiza en HTML5 dentro de un `WebView` estilizado con los colores de RecuerdaME. **El texto debe mantenerse amigable y claro para el usuario final (sin tecnicismos internos).**
-
-Ejemplo listo para publicar:
+La aplicación descarga este archivo como texto Markdown, lo procesa con CommonMark y lo renderiza en HTML5 dentro de un `WebView` estilizado con los colores de RecuerdaME. **Mantén un historial acumulativo agregando las nuevas versiones en la parte superior y conservando las anteriores debajo**, siempre con lenguaje amigable para el usuario final:
 
 ```markdown
-# ¡Bienvenido a RecuerdaME!
+# Historial de Novedades — RecuerdaME
 
-## Novedades de la versión 2.0.0
-Esta actualización marca el lanzamiento oficial de **RecuerdaME**, diseñada para acompañarte cada día y ayudarte a no olvidar lo importante.
+Aquí puedes consultar todas las mejoras, correcciones y nuevas funciones que llegan en cada versión de **RecuerdaME**, ordenadas de la más reciente a la primera.
 
-- **Nueva imagen inspirada en el cempasúchil**: Estrenamos logotipo, pantalla de bienvenida y modos **Claro** y **Oscuro** para mayor comodidad visual.
-- **Recordatorios inteligentes y periódicos**: Elige la fecha y hora exacta de tus avisos o prográmalos para que se repitan cada ciertos minutos, horas, días, semanas o meses.
-- **Copias de seguridad portables**: Guarda una copia de tus tareas y restáurala fácilmente si cambias de teléfono.
-- **Buscador y filtros rápidos**: Encuentra cualquier pendiente al instante por título, notas o recordatorios activos.
-- **Mensaje del Día y novedades integradas**: Recibe consejos útiles y entérate cuando haya mejoras disponibles directamente desde Configuración.
+---
 
-| Lo que encuentras en esta versión | Disponibilidad |
+## Versión 2.0.1 *(30 de noviembre de 2026)*
+* **Mensajes más claros y cercanos**: Renovamos los textos de Configuración, Actualizaciones, Copias de Seguridad y Mensaje del Día para que todo sea más fácil de entender.
+* **Avisos de conexión amigables**: Mejoramos las explicaciones cuando no tienes Internet o cuando el servicio de novedades está temporalmente pausado.
+* **Privacidad y Términos más simples**: Ahora puedes leer cómo cuidamos tu información dentro de la app con palabras cotidianas y sin tecnicismos.
+* **Historial de novedades acumulativo**: A partir de esta versión conservamos el registro completo de mejoras para que siempre sepas qué cambió en cada actualización.
+
+---
+
+## Versión 2.0.0 *(30 de noviembre de 2026 — Lanzamiento oficial)*
+* **Nueva imagen inspirada en el cempasúchil**: Estrenamos logotipo, pantalla de bienvenida y modos **Claro** y **Oscuro** para mayor comodidad visual.
+* **Recordatorios inteligentes y periódicos**: Programa la fecha y hora exacta de tus avisos o haz que se repitan automáticamente cada ciertos minutos, horas, días, semanas o meses.
+* **Copias de seguridad portables**: Guarda una copia de tus tareas y restáurala fácilmente (*combinando* o *reemplazando*) si cambias de teléfono.
+* **Buscador y filtros rápidos**: Encuentra cualquier pendiente al instante por título, notas o recordatorios activos.
+* **Mensaje del Día y novedades integradas**: Recibe consejos útiles y mantén RecuerdaME al día directamente desde Configuración.
+
+| Lo que incluye RecuerdaME | Disponibilidad |
 | :--- | :--- |
 | Tareas y recordatorios sin conexión | Siempre disponible |
 | Copias de seguridad (Guardar / Restaurar) | Incluido en Configuración |
 | Privacidad total en tu dispositivo | 100% sin cuentas ni registros |
 ```
+
+**Cómo publicar futuras versiones (ejemplo `2.0.2` o `2.1.0`):**
+1. Incrementar `versionCode` y `versionName` en `app/build.gradle.kts` y compilar `.\gradlew.bat assembleRelease`.
+2. Agregar un nuevo bloque `## Versión X.Y.Z *(Fecha)*` al inicio de [docs/usuario/CHANGELOG.md](../usuario/CHANGELOG.md) y del `changelog.md` del servidor, sin borrar las versiones anteriores.
+3. Subir el nuevo `.apk` a `/apps/recuerdame/releases/` y actualizar `latestVersionCode`, `latestVersionName`, `apkUrl` y `sha256` en `update.json`.
+4. Crear el commit en español y el tag Git correspondiente (`git tag -a vX.Y.Z -m "..."`).
 
 ---
 
@@ -148,11 +165,11 @@ Una vez publicados los archivos en `delraf.net`, ejecutar la siguiente matriz de
 
 | Escenario | Cómo simularlo en servidor / dispositivo | Comportamiento esperado en RecuerdaME |
 | :--- | :--- | :--- |
-| **1. Versión al día** | `latestVersionCode: 2` en `update.json` | Al pulsar *"Buscar actualizaciones"* muestra *"RecuerdaME está al día"* + changelog web. |
-| **2. Actualización disponible** | Subir `latestVersionCode: 3` y `latestVersionName: "2.0.1"` | Aparece insignia de actualización en barra superior; descarga APK con progreso, valida SHA-256 y abre instalador. |
-| **3. Sin conexión a Internet** | Activar Modo Avión en el teléfono | Muestra *"Sin conexión a Internet. Verifica tu red Wi-Fi o datos móviles..."* y botón Reintentar; las tareas offline siguen intactas. |
-| **4. Recurso deshabilitado (JSON)** | Poner `"enabled": false` en `update.json` o `motd.json` | Muestra mensaje de recurso no habilitado temporalmente sin error técnico. |
-| **5. Error HTTP 403 (Acceso denegado)** | Cambiar permisos `chmod 000` o bloquear acceso en Nginx/Apache | La app informa *"Acceso denegado (Error 403). El recurso en delraf.net no tiene permisos públicos habilitados."* |
-| **6. Error HTTP 404 (No encontrado)** | Renombrar temporalmente `update.json` o `motd.json` | La app informa *"Recurso no encontrado en el servidor (Error 404)..."*. |
-| **7. Error HTTP 500 (Error de servidor)** | Devolver status 500 desde regla de servidor o script | La app informa *"El servidor delraf.net presentó un error interno (Error 500)..."*. |
+| **1. Versión al día** | `latestVersionCode: 3` en `update.json` (con `v2.0.1` instalada) | Al pulsar *"Buscar actualizaciones y ver novedades"* muestra *"RecuerdaME está al día"* + changelog web acumulativo. |
+| **2. Actualización disponible** | Subir `latestVersionCode: 3` con `v2.0.0` instalada (o `4` con `v2.0.1` instalada) | Aparece insignia de actualización en barra superior; descarga APK con progreso, valida SHA-256 y abre instalador. |
+| **3. Sin conexión a Internet** | Activar Modo Avión en el teléfono | Muestra *"No tienes conexión a Internet en este momento..."* y botón Reintentar; las tareas offline siguen intactas. |
+| **4. Recurso deshabilitado (JSON)** | Poner `"enabled": false` en `update.json` o `motd.json` | Muestra mensaje de servicio pausado temporalmente sin error técnico. |
+| **5. Error HTTP 403 (Acceso denegado)** | Cambiar permisos `chmod 000` o bloquear acceso en Nginx/Apache | La app informa *"Este contenido no está disponible en este momento (Error 403)..."*. |
+| **6. Error HTTP 404 (No encontrado)** | Renombrar temporalmente `update.json` o `motd.json` | La app informa *"No pudimos encontrar la información solicitada en este momento (Error 404)..."*. |
+| **7. Error HTTP 500 (Error de servidor)** | Devolver status 500 desde regla de servidor o script | La app informa *"El servicio presenta inconvenientes temporales (Error 500)..."*. |
 | **8. Política MOTD** | Probar `Siempre`, `Solo al actualizarse` (cambiar `id`) y `Nunca` en Configuración | Respeta exactamente cada modalidad al cerrar y reabrir la aplicación. |
