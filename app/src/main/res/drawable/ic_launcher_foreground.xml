@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Capa exterior: 12 pétalos de cempasúchil naranja intenso (#F57C00) -->
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:rotation="0">
+        <path android:fillColor="#FFF57C00" android:pathData="M54,20 C59.5,20 62,28 58,36 L50,36 C46,28 48.5,20 54,20 Z" />
+        <path android:fillColor="#FFF57C00" android:pathData="M54,88 C59.5,88 62,80 58,72 L50,72 C46,80 48.5,88 54,88 Z" />
+        <path android:fillColor="#FFF57C00" android:pathData="M20,54 C20,48.5 28,46 36,50 L36,58 C28,62 20,59.5 20,54 Z" />
+        <path android:fillColor="#FFF57C00" android:pathData="M88,54 C88,48.5 80,46 72,50 L72,58 C80,62 88,59.5 88,54 Z" />
+    </group>
+
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:rotation="30">
+        <path android:fillColor="#FFF57C00" android:pathData="M54,20 C59.5,20 62,28 58,36 L50,36 C46,28 48.5,20 54,20 Z" />
+        <path android:fillColor="#FFF57C00" android:pathData="M54,88 C59.5,88 62,80 58,72 L50,72 C46,80 48.5,88 54,88 Z" />
+        <path android:fillColor="#FFF57C00" android:pathData="M20,54 C20,48.5 28,46 36,50 L36,58 C28,62 20,59.5 20,54 Z" />
+        <path android:fillColor="#FFF57C00" android:pathData="M88,54 C88,48.5 80,46 72,50 L72,58 C80,62 88,59.5 88,54 Z" />
+    </group>
+
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:rotation="60">
+        <path android:fillColor="#FFF57C00" android:pathData="M54,20 C59.5,20 62,28 58,36 L50,36 C46,28 48.5,20 54,20 Z" />
+        <path android:fillColor="#FFF57C00" android:pathData="M54,88 C59.5,88 62,80 58,72 L50,72 C46,80 48.5,88 54,88 Z" />
+        <path android:fillColor="#FFF57C00" android:pathData="M20,54 C20,48.5 28,46 36,50 L36,58 C28,62 20,59.5 20,54 Z" />
+        <path android:fillColor="#FFF57C00" android:pathData="M88,54 C88,48.5 80,46 72,50 L72,58 C80,62 88,59.5 88,54 Z" />
+    </group>
+
+    <!-- Capa media: 12 pétalos ámbar cálido (#FFA000) rotados 15 grados -->
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:rotation="15">
+        <path android:fillColor="#FFFFA000" android:pathData="M54,24 C59,24 61,31 57.5,38 L50.5,38 C47,31 49,24 54,24 Z" />
+        <path android:fillColor="#FFFFA000" android:pathData="M54,84 C59,84 61,77 57.5,70 L50.5,70 C47,77 49,84 54,84 Z" />
+        <path android:fillColor="#FFFFA000" android:pathData="M24,54 C24,49 31,47 38,50.5 L38,57.5 C31,61 24,59 24,54 Z" />
+        <path android:fillColor="#FFFFA000" android:pathData="M84,54 C84,49 77,47 70,50.5 L70,57.5 C77,61 84,59 84,54 Z" />
+    </group>
+
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:rotation="45">
+        <path android:fillColor="#FFFFA000" android:pathData="M54,24 C59,24 61,31 57.5,38 L50.5,38 C47,31 49,24 54,24 Z" />
+        <path android:fillColor="#FFFFA000" android:pathData="M54,84 C59,84 61,77 57.5,70 L50.5,70 C47,77 49,84 54,84 Z" />
+        <path android:fillColor="#FFFFA000" android:pathData="M24,54 C24,49 31,47 38,50.5 L38,57.5 C31,61 24,59 24,54 Z" />
+        <path android:fillColor="#FFFFA000" android:pathData="M84,54 C84,49 77,47 70,50.5 L70,57.5 C77,61 84,59 84,54 Z" />
+    </group>
+
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:rotation="75">
+        <path android:fillColor="#FFFFA000" android:pathData="M54,24 C59,24 61,31 57.5,38 L50.5,38 C47,31 49,24 54,24 Z" />
+        <path android:fillColor="#FFFFA000" android:pathData="M54,84 C59,84 61,77 57.5,70 L50.5,70 C47,77 49,84 54,84 Z" />
+        <path android:fillColor="#FFFFA000" android:pathData="M24,54 C24,49 31,47 38,50.5 L38,57.5 C31,61 24,59 24,54 Z" />
+        <path android:fillColor="#FFFFA000" android:pathData="M84,54 C84,49 77,47 70,50.5 L70,57.5 C77,61 84,59 84,54 Z" />
+    </group>
+
+    <!-- Corona interior dorada (#FFD54F) -->
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:rotation="0">
+        <path android:fillColor="#FFFFCA28" android:pathData="M54,30 C57.5,30 59.5,35 57,41 L51,41 C48.5,35 50.5,30 54,30 Z" />
+        <path android:fillColor="#FFFFCA28" android:pathData="M54,78 C57.5,78 59.5,73 57,67 L51,67 C48.5,73 50.5,78 54,78 Z" />
+        <path android:fillColor="#FFFFCA28" android:pathData="M30,54 C30,50.5 35,48.5 41,51 L41,57 C35,59.5 30,57.5 30,54 Z" />
+        <path android:fillColor="#FFFFCA28" android:pathData="M78,54 C78,50.5 73,48.5 67,51 L67,57 C73,59.5 78,57.5 78,54 Z" />
+    </group>
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:rotation="45">
+        <path android:fillColor="#FFFFCA28" android:pathData="M54,30 C57.5,30 59.5,35 57,41 L51,41 C48.5,35 50.5,30 54,30 Z" />
+        <path android:fillColor="#FFFFCA28" android:pathData="M54,78 C57.5,78 59.5,73 57,67 L51,67 C48.5,73 50.5,78 54,78 Z" />
+        <path android:fillColor="#FFFFCA28" android:pathData="M30,54 C30,50.5 35,48.5 41,51 L41,57 C35,59.5 30,57.5 30,54 Z" />
+        <path android:fillColor="#FFFFCA28" android:pathData="M78,54 C78,50.5 73,48.5 67,51 L67,57 C73,59.5 78,57.5 78,54 Z" />
+    </group>
+
+    <!-- Anillo central luminoso -->
+    <path
+        android:fillColor="#FFFFE082"
+        android:pathData="M54,54m-15,0a15,15 0,1 1,30 0a15,15 0,1 1,-30 0" />
+
+    <!-- Centro morado nocturno con palomita blanca de verificación -->
+    <path
+        android:fillColor="#FF1E1633"
+        android:pathData="M54,54m-12.5,0a12.5,12.5 0,1 1,25 0a12.5,12.5 0,1 1,-25 0" />
+
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M47.5,54.5 L52,59 L61,49.5"
+        android:strokeColor="#FFFFF8EC"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="3.2" />
+</vector>
