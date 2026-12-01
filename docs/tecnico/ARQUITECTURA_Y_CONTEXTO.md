@@ -12,7 +12,7 @@ La aplicación funciona íntegramente en modo *offline-first*: todas las tareas 
 ```text
 +-----------------------------------------------------------------------+
 |                       CAPA UI (Jetpack Compose)                       |
-|  MainActivity (SplashScreen + SAF + FileProvider)                     |
+|  MainActivity (SplashScreen + SAF + Enlace a navegador)               |
 |    ├── HomeScreen (Buscador, MOTD, Progreso, Filtros, LazyColumn)     |
 |    ├── SettingsScreen (Actualizaciones, MOTD, Respaldos, Tema, Legal) |
 |    └── Diálogos: TaskFormDialog (Fecha/Hora/Periodicidad),            |
@@ -62,11 +62,11 @@ La aplicación funciona íntegramente en modo *offline-first*: todas las tareas 
   * `ReminderReceiver.kt` y `BootCompletedReceiver.kt`: Disparo, reprogramación automática y restauración tras reinicio del dispositivo.
 * **`data.remote`**:
   * `ServerResult.kt`: Jerarquía sellada de respuestas y errores (`NoInternet`, `ResourceDisabled`, `Forbidden` 403, `NotFound` 404, `ServerError` 5xx, `Timeout`, `InvalidResponse`).
-  * `DelrafApiClient.kt`: Cliente OkHttp para `update.json`, `changelog.md`, `motd.json` y descarga APK con verificación SHA-256.
+  * `DelrafApiClient.kt`: Cliente OkHttp para consultar `update.json`, `changelog.md` y `motd.json`.
   * `MarkdownHtmlConverter.kt`: Conversor de Markdown (CommonMark + GFM) a HTML5 estilizado para `WebView`.
-  * `UpdateRepository.kt` y `MotdPolicy.kt`: Evaluación de versiones y reglas de visualización del Mensaje del Día.
+  * `UpdateRepository.kt` y `MotdPolicy.kt`: Evaluación de versiones y reglas de visualización del Mensaje del Día (`UpdateDialog` delega la descarga del `.apk` al navegador del sistema vía `Intent.ACTION_VIEW`).
 * **`backup`**:
-  * `BackupModels.kt` y `BackupManager.kt`: Exportación e importación de paquetes `.zip` (`manifest.json` + `tasks.json`) con validación de integridad SHA-256 y modos `MERGE` / `REPLACE`.
+  * `BackupModels.kt` y `BackupManager.kt`: Exportación en archivo único `.json` (formato v2 con firma `SHA-256`) e importación con detección automática compatible con `.json` v2, paquetes `.zip` v1 heredados y `tasks.json` suelto, soportando modos `MERGE` y `REPLACE`.
 * **`viewmodel`**: `MainUiState.kt`, `MainViewModel.kt`, `MainViewModelFactory`.
 * **`ui`**:
   * `theme/`: Paleta Cempasúchil Ámbar + Morado Papel Picado en modo claro y oscuro (`Color.kt`, `Theme.kt`, `Type.kt`).
@@ -84,6 +84,6 @@ La aplicación funciona íntegramente en modo *offline-first*: todas las tareas 
 | Recordatorios por fecha/hora y periódicos | Completado | `RecurrenceCalculator`, `AndroidReminderScheduler`, `ReminderReceiver`, `BootCompletedReceiver` |
 | Actualizador integrado contra `delraf.net` + Changelog Markdown a Web | Completado | `DelrafApiClient`, `UpdateRepository`, `MarkdownHtmlConverter`, `UpdateDialog` (`WebView`) |
 | Mensaje del Día (MOTD) configurable (`Siempre` / `Al actualizarse` / `Nunca`) | Completado | `MotdPolicy`, `SettingsRepository`, `MotdBannerCard`, `MotdDialog` |
-| Respaldo portable de tareas (Exportar e Importar paquete `.zip`) | Completado | `BackupManager` (SAF + `manifest.json` + `tasks.json` + SHA-256) |
+| Respaldo portable de tareas (Exportar e Importar `.json` / `.zip`) | Completado | `BackupManager` (SAF modo `"wt"` + `.json` v2 / `.zip` v1 / `tasks.json` + SHA-256) |
 | Manejo de errores de red y servidor (offline, deshabilitado, 403, 404, 500) | Completado | `ServerResult` + pruebas con `MockWebServer` |
 | Pantalla de Configuración completa + tema claro/oscuro + legal | Completado | `SettingsScreen`, `DataStoreSettingsRepository`, `LegalDocumentDialog` |

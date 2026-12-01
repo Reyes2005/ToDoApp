@@ -1,4 +1,4 @@
-# Especificaciones Técnicas, Requerimientos y Librerías — RecuerdaME v2.0.0
+# Especificaciones Técnicas, Requerimientos y Librerías — RecuerdaME v2.0.2
 
 Este documento detalla los requisitos del entorno de desarrollo, las librerías utilizadas en `app/build.gradle.kts`, la configuración de compilación Release con R8 y los comandos para probar y empaquetar la aplicación.
 
@@ -24,7 +24,7 @@ Este documento detalla los requisitos del entorno de desarrollo, las librerías 
 ## 2. Librerías y Dependencias (`app/build.gradle.kts`)
 
 ### 2.1. Núcleo Android, Splash Screen y Ciclo de Vida
-* `androidx.core:core-ktx:1.13.1`: Extensiones idiomáticas de Kotlin y `FileProvider`.
+* `androidx.core:core-ktx:1.13.1`: Extensiones idiomáticas de Kotlin para las APIs base del sistema Android.
 * `androidx.core:core-splashscreen:1.0.1`: API oficial de Android Splash Screen (`installSplashScreen()`).
 * `androidx.lifecycle:lifecycle-runtime-ktx:2.8.7` y `lifecycle-runtime-compose:2.8.7`: Observación segura de `StateFlow` mediante `collectAsStateWithLifecycle()`.
 * `androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7` y `lifecycle-viewmodel-compose:2.8.7`.

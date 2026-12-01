@@ -1,4 +1,4 @@
-# Manual Técnico y Guía de Desarrollo — RecuerdaME v2.0.0
+# Manual Técnico y Guía de Desarrollo — RecuerdaME v2.0.2
 
 Este documento explica **cómo funciona internamente RecuerdaME**, qué tecnologías implementa y cómo se estructuran sus patrones de diseño para facilitar el mantenimiento por todo el equipo.
 
@@ -8,8 +8,8 @@ Este documento explica **cómo funciona internamente RecuerdaME**, qué tecnolog
 
 * **Inmutabilidad (`val` vs `var`) y `data class`**: Tanto las entidades de base de datos (`TaskEntity`) como el estado completo de la pantalla (`MainUiState`) y las preferencias (`AppSettings`) se modelan como `data class` inmutables. Cada actualización genera una copia controlada mediante `.copy(...)`, evitando efectos colaterales en Compose.
 * **Seguridad contra nulos (`?`)**: Campos opcionales como `reminderTimeMillis: Long?` o `titleError: String?` obligan al compilador a validar su presencia antes de usarlos.
-* **Clases selladas (`sealed class`)**: Se emplean para modelar estados finitos y seguros en tiempo de compilación, como `ServerResult<out T>`, `UpdateCheckUiState`, `MotdUiState` y `ApkDownloadState`.
-* **Coroutines y `Flow`**: Todas las lecturas a SQLite devuelven `Flow<List<TaskEntity>>`, mientras que las operaciones de red (`DelrafApiClient`), compresión ZIP (`BackupManager`) y escritura en disco usan funciones `suspend` o `withContext(Dispatchers.IO)` para no bloquear el hilo principal.
+* **Clases selladas (`sealed class`)**: Se emplean para modelar estados finitos y seguros en tiempo de compilación, como `ServerResult<out T>`, `UpdateCheckUiState`, `MotdUiState` y `BackupOperationResult`.
+* **Coroutines y `Flow`**: Todas las lecturas a SQLite devuelven `Flow<List<TaskEntity>>`, mientras que las operaciones de red (`DelrafApiClient`) y la lectura/escritura de copias de seguridad (`BackupManager`) usan funciones `suspend` o `withContext(Dispatchers.IO)` para no bloquear el hilo principal.
 
 ---
 
@@ -45,16 +45,19 @@ La vista (`HomeScreen`, `SettingsScreen`) observa un único flujo `StateFlow<Mai
 2. **`MarkdownHtmlConverter.kt` y `UpdateDialog.kt`**:
    * Convierte el Markdown de `changelog.md` mediante `commonmark` (con tablas y tachado GFM) en un documento HTML5 completo con CSS adaptado a tema claro u oscuro.
    * Renderiza ese HTML dentro de un `WebView` con `javaScriptEnabled = false`, `allowFileAccess = false` y `escapeHtml(true)` para prevenir ejecución de scripts no confiables.
-   * Permite descargar el APK en `cacheDir/updates/` verificando su firma `SHA-256` opcional y lanzando el instalador oficial de Android mediante `FileProvider`.
+   * Cuando existe una nueva versión, el botón **"Descargar actualización"** abre la URL segura (`apkUrl`) en el navegador del sistema mediante `Intent.ACTION_VIEW`, prescindiendo de `REQUEST_INSTALL_PACKAGES` y `FileProvider` para reducir alertas de seguridad en dispositivos Android.
 3. **Mensaje del Día (`MotdPolicy.kt`)**:
    Evalúa la preferencia del usuario (`ALWAYS`, `ON_UPDATE`, `NEVER`) comparando `id` y `updatedAt` contra los valores guardados en `DataStore`.
 
 ---
 
-## 5. Respaldos Portables en Paquete ZIP (`BackupManager.kt`)
+## 5. Copias de Seguridad Portables (`BackupManager.kt`)
 
-Utiliza **Storage Access Framework (SAF)** de Android (`CreateDocument` / `OpenDocument`), evitando solicitar permisos invasivos sobre todo el almacenamiento del teléfono. Cada archivo `.zip` exportado contiene:
-* `manifest.json`: metadatos (`formatVersion`, `appName`, `appVersion`, `exportedAtMillis`, `taskCount`, `tasksSha256`).
-* `tasks.json`: arreglo JSON completo de tareas y recordatorios.
+Utiliza **Storage Access Framework (SAF)** de Android (`CreateDocument("application/json")` en modo `"wt"` y `OpenDocument()` con filtro `*/*`), evitando solicitar permisos invasivos sobre el almacenamiento del teléfono.
+* **Exportación (`formatVersion = 2`)**: Genera un único archivo `.json` (`RecuerdaME_copia_YYYYMMDD_HHmm.json`) con los metadatos (`app`, `formatVersion`, `appVersion`, `exportedAtMillis`, `taskCount`, `tasksSha256`) y el arreglo completo de tareas y recordatorios (`tasks`).
+* **Importación con triple compatibilidad**: `BackupManager.readAndValidatePackage()` aplica un límite seguro de lectura de 10 MB y detecta automáticamente el formato del archivo elegido:
+  1. Archivo único `.json` v2 actual (validando `app == "RecuerdaME"`, `formatVersion` y hash `SHA-256`).
+  2. Paquete `.zip` v1 heredado (tolerando incluso subcarpetas internas y validando `manifest.json` + `tasks.json` + `tasksSha256`).
+  3. Archivo `tasks.json` suelto extraído de un respaldo anterior.
 
-Al importar, `BackupManager.readAndValidatePackage()` comprueba la estructura del ZIP, verifica que `formatVersion` sea compatible y valida el hash `SHA-256` de `tasks.json` antes de permitir al usuario elegir entre **Combinar** (`MERGE`, evitando duplicados) o **Reemplazar todo** (`REPLACE`).
+Una vez validado, `BackupImportDialog` muestra las tareas detectadas y permite importar en un toque si la lista local está vacía, o elegir entre **Importar y combinar** (`MERGE`, evitando duplicados) y **Reemplazar mi lista actual** (`REPLACE`).

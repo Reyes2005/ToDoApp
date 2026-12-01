@@ -54,7 +54,7 @@ Todas tus tareas viven únicamente en tu teléfono, así que si vas a cambiar de
 Desde **Configuración (⚙️)** puedes personalizar cómo recibes noticias y mejoras:
 * **Actualizaciones**:
   * Activa o desactiva **"Comprobar actualizaciones al abrir"** según prefieras.
-  * Pulsa **"Buscar actualizaciones y ver novedades"** en cualquier momento para saber si ya estás en la versión más reciente, leer qué hay de nuevo e instalar una actualización con un par de toques.
+  * Pulsa **"Buscar actualizaciones y ver novedades"** en cualquier momento para saber si ya estás en la versión más reciente o leer qué hay de nuevo; si hay una actualización disponible, toca **"Descargar actualización"** para abrir la descarga en el navegador de tu teléfono e instalarla.
 * **Mensaje del Día**:
   * **Siempre**: te muestra el aviso o consejo cada vez que abres la app.
   * **Solo al actualizarse** *(opción recomendada)*: te avisa únicamente cuando hay un mensaje nuevo para ti.
@@ -69,4 +69,4 @@ Desde **Configuración (⚙️)** puedes personalizar cómo recibes noticias y m
 | *No tienes conexión a Internet en este momento* | Tu Wi-Fi o datos están apagados o sin señal. | Conéctate a Internet y toca **Reintentar**. Mientras tanto puedes seguir usando todas tus tareas sin conexión. |
 | *Este servicio está pausado temporalmente* | Las novedades o actualizaciones están en mantenimiento momentáneo. | Intenta de nuevo más tarde; tus tareas y recordatorios siguen funcionando normal. |
 | *Este contenido no está disponible (Error 403 / 404)* | La información solicitada aún no está publicada o está restringida temporalmente. | Intenta más tarde o avisa a soporte si el problema continúa. |
-| *El archivo elegido no es una copia válida / parece estar dañado* | Se seleccionó otro tipo de archivo o la copia se descargó incompleta. | Verifica que hayas elegido el archivo de copia de seguridad original de RecuerdaME. |
+| *El archivo elegido no es una copia de seguridad compatible con RecuerdaME* / *parece estar dañada* | Se seleccionó otro tipo de archivo o la copia se descargó incompleta. | Verifica que hayas elegido la copia de seguridad original de RecuerdaME (`.json` o `.zip`). |

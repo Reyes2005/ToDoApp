@@ -108,11 +108,11 @@ Aquí puedes consultar todas las mejoras, correcciones y nuevas funciones que ll
 | Privacidad total en tu dispositivo | 100% sin cuentas ni registros |
 ```
 
-**Cómo publicar futuras versiones (ejemplo `2.0.2` o `2.1.0`):**
-1. Incrementar `versionCode` y `versionName` en `app/build.gradle.kts` y compilar `.\gradlew.bat assembleRelease`.
-2. Agregar un nuevo bloque `## Versión X.Y.Z *(Fecha)*` al inicio de [docs/usuario/CHANGELOG.md](../usuario/CHANGELOG.md) y del `changelog.md` del servidor, sin borrar las versiones anteriores.
-3. Subir el nuevo `.apk` a `/apps/recuerdame/releases/` y actualizar `latestVersionCode`, `latestVersionName`, `apkUrl` y `sha256` en `update.json`.
-4. Crear el commit en español y el tag Git correspondiente (`git tag -a vX.Y.Z -m "..."`).
+**Cómo publicar futuras versiones (ejemplo `2.0.3` o `2.1.0`):**
+1. Incrementar `versionCode` y `versionName` en `app/build.gradle.kts` y compilar `.\gradlew.bat testDebugUnitTest assembleRelease`.
+2. Agregar un nuevo bloque `## Versión X.Y.Z *(Fecha)*` al inicio de [docs/usuario/CHANGELOG.md](../usuario/CHANGELOG.md), sin borrar las versiones anteriores.
+3. Copiar `app/build/outputs/apk/release/app-release.apk` como `RecuerdaME-vX.Y.Z.apk` en la raíz, crear el commit en español y su tag Git (`git tag -a vX.Y.Z -m "..."`).
+4. Ejecutar `python deploy_recuerdame.py` para generar `update.json` (con el nuevo `sha256`), copiar `changelog.md`, subir el `.apk` a `delraf.net` y verificar los endpoints HTTPS en vivo.
 
 ---
 
@@ -173,8 +173,8 @@ Una vez publicados los archivos en `delraf.net`, ejecutar la siguiente matriz de
 
 | Escenario | Cómo simularlo en servidor / dispositivo | Comportamiento esperado en RecuerdaME |
 | :--- | :--- | :--- |
-| **1. Versión al día** | `latestVersionCode: 3` en `update.json` (con `v2.0.1` instalada) | Al pulsar *"Buscar actualizaciones y ver novedades"* muestra *"RecuerdaME está al día"* + changelog web acumulativo. |
-| **2. Actualización disponible** | Subir `latestVersionCode: 3` con `v2.0.0` instalada (o `4` con `v2.0.1` instalada) | Aparece insignia de actualización en barra superior; descarga APK con progreso, valida SHA-256 y abre instalador. |
+| **1. Versión al día** | `latestVersionCode: 4` en `update.json` (con `v2.0.2` instalada) | Al pulsar *"Buscar actualizaciones y ver novedades"* muestra *"RecuerdaME está al día"* + changelog web acumulativo. |
+| **2. Actualización disponible** | `latestVersionCode: 5` en `update.json` (o probar desde `v2.0.0` / `v2.0.1` apuntando a `v2.0.2`) | Aparece insignia de actualización en barra superior, muestra el changelog web y el botón *"Descargar actualización"* abre `apkUrl` en el navegador del dispositivo. |
 | **3. Sin conexión a Internet** | Activar Modo Avión en el teléfono | Muestra *"No tienes conexión a Internet en este momento..."* y botón Reintentar; las tareas offline siguen intactas. |
 | **4. Recurso deshabilitado (JSON)** | Poner `"enabled": false` en `update.json` o `motd.json` | Muestra mensaje de servicio pausado temporalmente sin error técnico. |
 | **5. Error HTTP 403 (Acceso denegado)** | Cambiar permisos `chmod 000` o bloquear acceso en Nginx/Apache | La app informa *"Este contenido no está disponible en este momento (Error 403)..."*. |

@@ -5,7 +5,7 @@
 
 ---
 
-## Resumen en 2 Párrafos (Presentación / Slide #7)
+## Resumen
 
 > **Párrafo 1:** **RecuerdaME** cuida tu privacidad desde su diseño: todas las tareas, descripciones, fechas, recordatorios y preferencias que guardas permanecen únicamente en la memoria privada de tu teléfono. La aplicación no requiere crear cuentas, no te pide correo electrónico ni teléfono, y nunca recopila información personal ni envía tus pendientes a servidores externos.
 >
