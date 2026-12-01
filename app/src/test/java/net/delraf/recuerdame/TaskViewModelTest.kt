@@ -36,6 +36,11 @@ class FakeTaskDao : TaskDao {
 
     override fun observeAllTasks(): Flow<List<TaskEntity>> = flow.map { it }
 
+    override suspend fun getAllTasksSnapshot(): List<TaskEntity> = items.toList()
+
+    override suspend fun getTasksWithActiveReminders(): List<TaskEntity> =
+        items.filter { it.isReminderEnabled && !it.isCompleted && it.reminderTimeMillis != null }
+
     override suspend fun getTaskById(taskId: Long): TaskEntity? {
         return items.find { it.id == taskId }
     }
@@ -47,6 +52,10 @@ class FakeTaskDao : TaskDao {
         items.add(saved)
         emitSorted()
         return assignedId
+    }
+
+    override suspend fun insertTasks(tasks: List<TaskEntity>): List<Long> {
+        return tasks.map { insertTask(it) }
     }
 
     override suspend fun updateTask(task: TaskEntity) {
@@ -65,8 +74,30 @@ class FakeTaskDao : TaskDao {
         }
     }
 
+    override suspend fun updateReminderSchedule(
+        taskId: Long,
+        reminderTimeMillis: Long?,
+        isEnabled: Boolean,
+        updatedAt: Long
+    ) {
+        val index = items.indexOfFirst { it.id == taskId }
+        if (index != -1) {
+            items[index] = items[index].copy(
+                reminderTimeMillis = reminderTimeMillis,
+                isReminderEnabled = isEnabled,
+                updatedAt = updatedAt
+            )
+            emitSorted()
+        }
+    }
+
     override suspend fun deleteTask(task: TaskEntity) {
         items.removeAll { it.id == task.id }
+        emitSorted()
+    }
+
+    override suspend fun deleteAllTasks() {
+        items.clear()
         emitSorted()
     }
 }

@@ -5,7 +5,8 @@ import androidx.room.Entity
 import androidx.room.PrimaryKey
 
 /**
- * Entidad de Room que representa la tabla "tasks" en la base de datos local SQLite.
+ * Entidad de Room que representa la tabla "tasks" en la base de datos local SQLite (v2).
+ * Incluye soporte para recordatorios programados por fecha/hora y repetición periódica.
  */
 @Entity(tableName = "tasks")
 data class TaskEntity(
@@ -25,5 +26,20 @@ data class TaskEntity(
     val createdAt: Long = System.currentTimeMillis(),
 
     @ColumnInfo(name = "updated_at")
-    val updatedAt: Long = System.currentTimeMillis()
-)
+    val updatedAt: Long = System.currentTimeMillis(),
+
+    @ColumnInfo(name = "reminder_time_millis")
+    val reminderTimeMillis: Long? = null,
+
+    @ColumnInfo(name = "recurrence_type")
+    val recurrenceType: String = RecurrenceType.NONE.name,
+
+    @ColumnInfo(name = "recurrence_interval")
+    val recurrenceInterval: Int = 1,
+
+    @ColumnInfo(name = "is_reminder_enabled")
+    val isReminderEnabled: Boolean = false
+) {
+    val recurrence: RecurrenceType
+        get() = RecurrenceType.fromStored(recurrenceType)
+}
