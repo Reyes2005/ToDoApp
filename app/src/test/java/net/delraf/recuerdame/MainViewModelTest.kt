@@ -308,4 +308,38 @@ class MainViewModelTest {
         viewModel.confirmBackupImport(ImportMode.REPLACE)
         assertEquals(2, viewModel.uiState.value.totalCount)
     }
+
+    @Test
+    fun recordatorioConFechaPasada_impideGuardarTantoUnicoComoPeriodico() = runTest {
+        val pastTime = System.currentTimeMillis() - 3_600_000L
+
+        viewModel.openNewTaskDialog()
+        viewModel.onTitleChange("Recordatorio en el pasado")
+        viewModel.onReminderEnabledChange(true)
+        viewModel.onReminderTimeChange(pastTime)
+        assertNotNull(viewModel.uiState.value.reminderError)
+
+        // Intentar guardar como único
+        viewModel.saveTask()
+        assertTrue(viewModel.uiState.value.isFormDialogVisible)
+        assertNotNull(viewModel.uiState.value.reminderError)
+        assertEquals(0, viewModel.uiState.value.totalCount)
+
+        // Intentar guardar como periódico (también debe rechazarse si la fecha/hora inicial es pasada)
+        viewModel.onRecurrenceTypeChange(RecurrenceType.DAILY)
+        viewModel.saveTask()
+        assertTrue(viewModel.uiState.value.isFormDialogVisible)
+        assertNotNull(viewModel.uiState.value.reminderError)
+        assertEquals(0, viewModel.uiState.value.totalCount)
+
+        // Corregir a fecha futura limpia el error y permite guardar
+        val futureTime = System.currentTimeMillis() + 3_600_000L
+        viewModel.onReminderTimeChange(futureTime)
+        assertNull(viewModel.uiState.value.reminderError)
+
+        viewModel.saveTask()
+        assertFalse(viewModel.uiState.value.isFormDialogVisible)
+        assertEquals(1, viewModel.uiState.value.totalCount)
+        assertTrue(reminderScheduler.scheduledTaskIds.contains(viewModel.uiState.value.tasks.first().id))
+    }
 }

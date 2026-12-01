@@ -40,6 +40,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuAnchorType
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -335,6 +336,18 @@ fun TaskFormDialog(
     )
 
     if (showDatePicker) {
+        val nowMillis = System.currentTimeMillis()
+        val todayLocal = Calendar.getInstance().apply { timeInMillis = nowMillis }
+        val currentYear = todayLocal.get(Calendar.YEAR)
+        val todayUtcStartMillis = Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
+            clear()
+            set(
+                todayLocal.get(Calendar.YEAR),
+                todayLocal.get(Calendar.MONTH),
+                todayLocal.get(Calendar.DAY_OF_MONTH)
+            )
+        }.timeInMillis
+
         val localCal = Calendar.getInstance().apply { timeInMillis = effectiveTime }
         val utcInit = Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
             clear()
@@ -344,7 +357,19 @@ fun TaskFormDialog(
                 localCal.get(Calendar.DAY_OF_MONTH)
             )
         }.timeInMillis
-        val dateState = rememberDatePickerState(initialSelectedDateMillis = utcInit)
+        val dateState = rememberDatePickerState(
+            initialSelectedDateMillis = maxOf(utcInit, todayUtcStartMillis),
+            yearRange = currentYear..(currentYear + 20),
+            selectableDates = object : SelectableDates {
+                override fun isSelectableDate(utcTimeMillis: Long): Boolean {
+                    return utcTimeMillis >= todayUtcStartMillis
+                }
+
+                override fun isSelectableYear(year: Int): Boolean {
+                    return year >= currentYear
+                }
+            }
+        )
 
         DatePickerDialog(
             onDismissRequest = { showDatePicker = false },
@@ -385,23 +410,39 @@ fun TaskFormDialog(
             initialMinute = cal.get(Calendar.MINUTE),
             is24Hour = true
         )
+        val candidateMillis = Calendar.getInstance().apply {
+            timeInMillis = effectiveTime
+            set(Calendar.HOUR_OF_DAY, timeState.hour)
+            set(Calendar.MINUTE, timeState.minute)
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+        }.timeInMillis
+        val isPastTime = candidateMillis <= System.currentTimeMillis()
 
         AlertDialog(
             onDismissRequest = { showTimePicker = false },
             title = { Text("Seleccionar hora") },
-            text = { TimePicker(state = timeState) },
-            confirmButton = {
-                TextButton(onClick = {
-                    val updated = Calendar.getInstance().apply {
-                        timeInMillis = effectiveTime
-                        set(Calendar.HOUR_OF_DAY, timeState.hour)
-                        set(Calendar.MINUTE, timeState.minute)
-                        set(Calendar.SECOND, 0)
-                        set(Calendar.MILLISECOND, 0)
+            text = {
+                Column {
+                    TimePicker(state = timeState)
+                    if (isPastTime) {
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(
+                            text = "Elige una hora posterior a la actual.",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.error
+                        )
                     }
-                    onReminderTimeChange(updated.timeInMillis)
-                    showTimePicker = false
-                }) {
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        onReminderTimeChange(candidateMillis)
+                        showTimePicker = false
+                    },
+                    enabled = !isPastTime
+                ) {
                     Text("Aceptar")
                 }
             },

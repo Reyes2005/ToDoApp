@@ -111,8 +111,12 @@ class MainViewModel(
 
     // --- Formulario de tareas y recordatorios ---
 
+    private fun defaultFutureReminderMillis(now: Long = System.currentTimeMillis()): Long {
+        return ((now + 3_600_000L) / 60_000L) * 60_000L
+    }
+
     fun openNewTaskDialog() {
-        val defaultReminder = System.currentTimeMillis() + 3_600_000L
+        val defaultReminder = defaultFutureReminderMillis()
         _uiState.update {
             it.copy(
                 isFormDialogVisible = true,
@@ -130,7 +134,13 @@ class MainViewModel(
     }
 
     fun openEditTaskDialog(task: TaskEntity) {
-        val fallbackReminder = System.currentTimeMillis() + 3_600_000L
+        val now = System.currentTimeMillis()
+        val storedTime = task.reminderTimeMillis
+        val initialReminder = if (storedTime != null && storedTime > now) {
+            storedTime
+        } else {
+            defaultFutureReminderMillis(now)
+        }
         _uiState.update {
             it.copy(
                 isFormDialogVisible = true,
@@ -139,7 +149,7 @@ class MainViewModel(
                 descriptionInput = task.description,
                 titleError = null,
                 isReminderEnabledInput = task.isReminderEnabled,
-                reminderTimeInput = task.reminderTimeMillis ?: fallbackReminder,
+                reminderTimeInput = initialReminder,
                 recurrenceTypeInput = task.recurrence,
                 recurrenceIntervalInput = task.recurrenceInterval.coerceAtLeast(1).toString(),
                 reminderError = null
@@ -174,20 +184,28 @@ class MainViewModel(
     }
 
     fun onReminderEnabledChange(enabled: Boolean) {
+        val now = System.currentTimeMillis()
         _uiState.update {
+            val validTime = it.reminderTimeInput?.takeIf { time -> time > now }
+                ?: defaultFutureReminderMillis(now)
             it.copy(
                 isReminderEnabledInput = enabled,
-                reminderTimeInput = it.reminderTimeInput ?: (System.currentTimeMillis() + 3_600_000L),
+                reminderTimeInput = validTime,
                 reminderError = null
             )
         }
     }
 
     fun onReminderTimeChange(timeMillis: Long) {
+        val isPast = timeMillis <= System.currentTimeMillis()
         _uiState.update {
             it.copy(
                 reminderTimeInput = timeMillis,
-                reminderError = null
+                reminderError = if (isPast) {
+                    "Elige una fecha y hora a partir del momento actual."
+                } else {
+                    null
+                }
             )
         }
     }
@@ -233,19 +251,14 @@ class MainViewModel(
 
         val now = System.currentTimeMillis()
         val normalizedReminder = if (state.isReminderEnabledInput) {
-            val selected = state.reminderTimeInput ?: (now + 3_600_000L)
-            if (state.recurrenceTypeInput == RecurrenceType.NONE && selected <= now) {
+            val selected = state.reminderTimeInput ?: defaultFutureReminderMillis(now)
+            if (selected <= now) {
                 _uiState.update {
-                    it.copy(reminderError = "Selecciona una fecha y hora futura para el recordatorio.")
+                    it.copy(reminderError = "Elige una fecha y hora a partir del momento actual.")
                 }
                 return
             }
-            RecurrenceCalculator.normalizeInitialTrigger(
-                selectedMillis = selected,
-                type = state.recurrenceTypeInput,
-                interval = interval.coerceAtLeast(1),
-                nowMillis = now
-            )
+            selected
         } else {
             null
         }
