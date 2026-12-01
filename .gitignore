@@ -37,6 +37,7 @@ Desktop.ini
 *.bak
 *.tmp
 
-# Credenciales locales de despliegue
+# Credenciales y contexto local para IA / despliegue
 .env
 .env.deploy
+context.md
