@@ -1,56 +1,66 @@
-# ToDoApp — Gestión Local de Tareas en Android
+# RecuerdaME v2.0.0 — Gestión de Tareas, Recordatorios y Respaldos en Android
 
-Aplicación Android nativa desarrollada en **Kotlin** utilizando **Jetpack Compose**, **Room Database (SQLite)**, arquitectura **MVVM**, patrón **Repository**, **Coroutines** y **Flow**.
+Aplicación nativa para Android (`net.delraf.recuerdame`) desarrollada en **Kotlin** con **Jetpack Compose (Material 3)**, **Room Database (SQLite v2)**, **Jetpack DataStore**, **AlarmManager**, **OkHttp** y **CommonMark**, bajo arquitectura **MVVM + Repository**.
+
+---
 
 ## Características Principales
 
-1. **Registro de tareas**: Creación de actividades con título obligatorio y descripción opcional.
-2. **Consulta reactiva**: Visualización en tiempo real mediante `Flow` y tarjetas Material 3, con resumen de métricas (`Total`, `Pendientes`, `Completadas`) y filtros por estado.
-3. **Edición de tareas**: Modificación de título y descripción de cualquier registro existente.
-4. **Control de avance**: Marcado y desmarcado de tareas como completadas con actualización inmediata en SQLite.
-5. **Eliminación con confirmación**: Diálogo de seguridad antes de borrar permanentemente un registro.
-6. **Pantalla Empty State**: Vista informativa dedicada cuando no existen tareas registradas.
-7. **Persistencia local**: Almacenamiento permanente en el dispositivo mediante Room (`todo_app_database.db`).
-8. **Validación de formulario**: Verificación de título no vacío con retroalimentación visual en español.
+1. **Identidad Formal y Branding Cempasúchil**: Nombre oficial **RecuerdaME**, *Adaptive Icon* multicapa (flor de cempasúchil con verificación central sobre morado nocturno) y *Splash Screen* oficial (`androidx.core:core-splashscreen`).
+2. **Gestión Completa de Tareas**: Alta con validación de título obligatorio, edición, búsqueda en tiempo real, filtros (*Todas*, *Pendientes*, *Completadas*, *Con recordatorio*), progreso animado y pantalla *Empty State*.
+3. **Recordatorios por Fecha/Hora y Periódicos**: Programación exacta mediante `AlarmManager`, repeticiones cada *N* minutos, horas, días, semanas o meses, acción *"Marcar completada"* desde la notificación y restauración tras reinicio (`BOOT_COMPLETED`).
+4. **Actualizador Integrado + Changelog Web (`delraf.net`)**: Consulta `update.json` en `https://delraf.net/apps/recuerdame/`, renderiza `changelog.md` como HTML5 dentro de un `WebView` seguro y descarga/instala el `.apk` verificando su firma SHA-256.
+5. **Mensaje del Día (MOTD)**: Consulta `motd.json` en `delraf.net` con frecuencia configurable (*Siempre*, *Solo al actualizarse* o *Nunca*).
+6. **Respaldos Portables (`.zip`)**: Exportación e importación de tareas mediante *Storage Access Framework (SAF)* con verificación de integridad `SHA-256` y modos *Combinar* o *Reemplazar todo*.
+7. **Manejo Explícito de Errores y Tema Claro/Oscuro**: Mensajes claros ante ausencia de Internet, recursos deshabilitados, `403`, `404`, `500` y JSON inválido, además de soporte para tema Claro, Oscuro y Sistema.
 
 ---
 
-## Documentación del Proyecto (`docs/`)
+## Empaquetado Instalable (`.apk`)
 
-Toda la documentación técnica y explicativa se encuentra organizada en la carpeta [`docs/`](./docs):
-
-* **[`docs/REQUIREMENTS_AND_STACK.md`](./docs/REQUIREMENTS_AND_STACK.md)**: Guía técnica de requerimientos del entorno (JDK, Android SDK, Gradle, KSP), listado detallado de librerías y dependencias utilizadas, e instrucciones de configuración y compilación.
-* **[`docs/TECHNICAL_GUIDE.md`](./docs/TECHNICAL_GUIDE.md)**: Manual paso a paso del *cómo y por qué* se construyó la aplicación, iniciando desde cero con la sintaxis de Kotlin, explicación de las tecnologías (Compose, Room, Coroutines, Flow), el flujo MVVM y el recorrido por cada archivo del proyecto.
-* **[`docs/PROJECT_CONTEXT.md`](./docs/PROJECT_CONTEXT.md)**: Resumen arquitectónico por capas, árbol completo de directorios y matriz de cumplimiento de requisitos.
+* **Archivo listo para distribución:** [`RecuerdaME-v2.0.0.apk`](./RecuerdaME-v2.0.0.apk)
+* **Peso (Release optimizado con R8):** `1.96 MB` (`2,056,313 bytes`)
+* **SHA-256:** `e60b1162bb15ce8941bf8dda6f4169876585981f34a74c90f8ec6024e9061a53`
 
 ---
 
-## Inicio Rápido desde Terminal
+## Documentación Organizada (`docs/`)
 
-### 1. Compilar el APK Debug
-```powershell
-.\gradlew.bat assembleDebug
-```
-El APK instalable se genera en `app/build/outputs/apk/debug/app-debug.apk` y se encuentra disponible en la raíz del proyecto como [`ToDoApp.apk`](./ToDoApp.apk).
+### Manuales de Usuario (`docs/usuario/`)
+* [`docs/usuario/MANUAL_DE_USUARIO.md`](./docs/usuario/MANUAL_DE_USUARIO.md): Guía paso a paso para usuarios finales.
+* [`docs/usuario/POLITICA_DE_PRIVACIDAD.md`](./docs/usuario/POLITICA_DE_PRIVACIDAD.md): Política completa de privacidad y resumen ejecutivo de 2 párrafos.
+* [`docs/usuario/TERMINOS_Y_CONDICIONES.md`](./docs/usuario/TERMINOS_Y_CONDICIONES.md): Términos y condiciones de uso.
 
-### 2. Ejecutar las Pruebas Unitarias (CRUD y MVVM)
+### Manuales Técnicos (`docs/tecnico/`)
+* [`docs/tecnico/ARQUITECTURA_Y_CONTEXTO.md`](./docs/tecnico/ARQUITECTURA_Y_CONTEXTO.md): Arquitectura por capas, paquetes y matriz de cumplimiento.
+* [`docs/tecnico/REQUERIMIENTOS_Y_STACK.md`](./docs/tecnico/REQUERIMIENTOS_Y_STACK.md): Entorno, dependencias, R8 y comandos de compilación.
+* [`docs/tecnico/GUIA_TECNICA.md`](./docs/tecnico/GUIA_TECNICA.md): Guía técnica detallada de Kotlin, patrones de diseño, Room v2, AlarmManager, red y respaldos.
+* [`docs/tecnico/ESPECIFICACION_SERVIDOR_DELRAF.md`](./docs/tecnico/ESPECIFICACION_SERVIDOR_DELRAF.md): Contrato de archivos y endpoints en `delraf.net` (`update.json`, `changelog.md`, `motd.json`) y matriz de pruebas de error.
+* [`docs/tecnico/EQUIPO_Y_ROLES.md`](./docs/tecnico/EQUIPO_Y_ROLES.md): Organigrama, justificación de roles y guía de estudio para cada integrante.
+
+### Presentación (`docs/presentacion/`)
+* [`docs/presentacion/CONTENIDO_SLIDES.md`](./docs/presentacion/CONTENIDO_SLIDES.md): Contenido de los Slides #2 al #8 (resumen, dev team, cotización Google Play Console, 2 code snippets de patrones de diseño, 3 interfaces sin texto de prueba, 2 párrafos de privacidad y guión de demo).
+
+---
+
+## Comandos Rápidos desde Terminal
+
 ```powershell
+# Ejecutar pruebas unitarias (19 pruebas en 6 suites)
 .\gradlew.bat testDebugUnitTest
-```
 
-### 3. Instalar en un Dispositivo o Emulador Conectado
-```powershell
-.\gradlew.bat installDebug
+# Compilar el APK Release optimizado con R8
+.\gradlew.bat assembleRelease
+
+# Instalar en dispositivo conectado por ADB
+.\gradlew.bat installRelease
 ```
 
 ---
 
-## Evidencias (`Evidencias/`)
+## Equipo de Desarrollo
 
-En la carpeta [`Evidencias/`](./Evidencias) se incluyen las capturas de las funcionalidades implementadas y de la verificación de compilación y pruebas:
-* [`01_empty_state.png`](./Evidencias/01_empty_state.png): Pantalla Empty State cuando no hay tareas registradas.
-* [`02_validacion_titulo_vacio.png`](./Evidencias/02_validacion_titulo_vacio.png): Validación del campo título obligatorio en el formulario.
-* [`03_listado_y_completado.png`](./Evidencias/03_listado_y_completado.png): Consulta de tarjetas de tareas y marcado de tarea completada.
-* [`04_edicion_tarea.png`](./Evidencias/04_edicion_tarea.png): Diálogo de edición con datos precargados.
-* [`05_confirmacion_eliminacion.png`](./Evidencias/05_confirmacion_eliminacion.png): Diálogo de confirmación previa a la eliminación.
-* [`06_compilacion_y_tests.png`](./Evidencias/06_compilacion_y_tests.png): Evidencia de compilación con Gradle, generación de código Room KSP y ejecución de pruebas unitarias CRUD.
+* **De los Reyes Faz Angel** — Desarrollador / Programador Principal
+* **Hurtado Pérez Rodrigo Daniel** — Arquitecto de Software
+* **Martínez Gutiérrez Carolina** — Auditora de Base de Datos
+* **Pérez Flores Zayda Yareth** — Auditora y Tester de UI/UX

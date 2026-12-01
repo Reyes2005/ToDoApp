@@ -14,7 +14,7 @@
 **Ficha técnica rápida:**
 * **Nombre comercial:** RecuerdaME (`net.delraf.recuerdame`)
 * **Versión de lanzamiento:** `2.0.0` (`versionCode = 2`)
-* **Peso aproximado del APK:** `[PESO_APK_REAL]` *(compilación Release optimizada con R8)*
+* **Peso aproximado del APK:** `1.96 MB` (`2,056,313 bytes`, compilación Release optimizada con R8)
 * **Compatibilidad:** Android 7.0 (API 24) hasta Android 15 (API 35)
 * **Logo oficial:** Flor de cempasúchil geométrica en tonos naranja y dorado con marca de verificación central sobre fondo morado nocturno (`#1E1633`), implementada como *Adaptive Icon* y *Splash Screen* oficial.
 * **Funcionalidades clave:**
