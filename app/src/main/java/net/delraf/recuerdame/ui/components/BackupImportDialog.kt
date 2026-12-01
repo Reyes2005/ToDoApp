@@ -44,20 +44,20 @@ fun BackupImportDialog(
             )
         },
         title = {
-            Text(text = "Importar respaldo de tareas")
+            Text(text = "Restaurar copia de seguridad")
         },
         text = {
             Column(modifier = Modifier.fillMaxWidth()) {
                 Text(
-                    text = "Paquete verificado con firma SHA-256.",
+                    text = "Copia de seguridad verificada y lista para restaurar.",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
                     text = "• Tareas encontradas: ${backupPackage.tasks.size}\n" +
-                        "• Fecha de exportación: $exportedDate\n" +
-                        "• Generado con: ${backupPackage.manifest.appName} v${backupPackage.manifest.appVersion}",
+                        "• Guardada el: $exportedDate\n" +
+                        "• Creada con: ${backupPackage.manifest.appName} ${backupPackage.manifest.appVersion}",
                     style = MaterialTheme.typography.bodyMedium
                 )
                 Spacer(modifier = Modifier.height(14.dp))

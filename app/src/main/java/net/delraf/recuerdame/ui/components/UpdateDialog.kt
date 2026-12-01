@@ -92,7 +92,7 @@ fun UpdateDialog(
                         CircularProgressIndicator()
                         Spacer(modifier = Modifier.height(12.dp))
                         Text(
-                            text = "Conectando con delraf.net...",
+                            text = "Buscando novedades y mejoras...",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -110,7 +110,7 @@ fun UpdateDialog(
                 is UpdateCheckUiState.UpToDate -> {
                     Column(modifier = Modifier.fillMaxWidth()) {
                         Text(
-                            text = "Versión instalada: v${BuildConfig.VERSION_NAME} (código ${BuildConfig.VERSION_CODE}).",
+                            text = "Ya cuentas con la versión más reciente (${BuildConfig.VERSION_NAME}).",
                             style = MaterialTheme.typography.bodyMedium
                         )
                         Spacer(modifier = Modifier.height(10.dp))
@@ -122,13 +122,13 @@ fun UpdateDialog(
                     val info = updateState.payload.updateInfo
                     Column(modifier = Modifier.fillMaxWidth()) {
                         Text(
-                            text = "Instalada: v${BuildConfig.VERSION_NAME}  →  Disponible: v${info.latestVersionName}",
+                            text = "Tu versión: ${BuildConfig.VERSION_NAME}  →  Nueva: ${info.latestVersionName}",
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.primary
                         )
                         info.releaseDate?.let { date ->
                             Text(
-                                text = "Fecha de publicación: $date",
+                                text = "Disponible desde: $date",
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -145,7 +145,7 @@ fun UpdateDialog(
                                 )
                                 Spacer(modifier = Modifier.height(4.dp))
                                 Text(
-                                    text = "Descargando paquete APK: ${downloadState.progressPercent}%",
+                                    text = "Descargando actualización: ${downloadState.progressPercent}%",
                                     style = MaterialTheme.typography.labelMedium
                                 )
                             }
@@ -160,7 +160,7 @@ fun UpdateDialog(
                             is ApkDownloadState.Downloaded -> {
                                 Spacer(modifier = Modifier.height(10.dp))
                                 Text(
-                                    text = "Descarga completa. Abriendo instalador de Android...",
+                                    text = "¡Listo! Abriendo el instalador para actualizar RecuerdaME...",
                                     style = MaterialTheme.typography.labelMedium,
                                     color = MaterialTheme.colorScheme.primary
                                 )
@@ -180,7 +180,7 @@ fun UpdateDialog(
                                 modifier = Modifier.size(16.dp)
                             )
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Abrir enlace en el navegador")
+                            Text("Descargar desde el navegador")
                         }
                     }
                 }

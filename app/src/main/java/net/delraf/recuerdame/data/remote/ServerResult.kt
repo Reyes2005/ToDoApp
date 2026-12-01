@@ -18,21 +18,21 @@ sealed class ServerResult<out T> {
     fun toUserMessage(): String = when (this) {
         is Success -> ""
         NoInternet ->
-            "Sin conexión a Internet. Verifica tu red Wi-Fi o datos móviles e intenta nuevamente."
+            "No tienes conexión a Internet en este momento. Conéctate a Wi-Fi o datos móviles e intenta de nuevo."
         is ResourceDisabled ->
             message?.takeIf { it.isNotBlank() }
-                ?: "Este recurso no está habilitado temporalmente en el servidor."
+                ?: "Este servicio está pausado temporalmente. Intenta nuevamente más tarde."
         Forbidden ->
-            "Acceso denegado (Error 403). El recurso en delraf.net no tiene permisos públicos habilitados."
+            "Este contenido no está disponible en este momento (Error 403). Intenta más tarde."
         NotFound ->
-            "Recurso no encontrado en el servidor (Error 404). Verifica que los archivos estén publicados en delraf.net."
+            "No pudimos encontrar la información solicitada en este momento (Error 404). Intenta más tarde."
         is ServerError ->
-            "El servidor delraf.net presentó un error interno (Error $code). Intenta más tarde."
+            "El servicio presenta inconvenientes temporales (Error $code). Por favor, intenta en unos minutos."
         Timeout ->
-            "Tiempo de espera agotado al conectar con delraf.net. Intenta nuevamente."
+            "La conexión tardó más de lo esperado. Verifica tu señal e intenta nuevamente."
         is InvalidResponse ->
-            "La respuesta del servidor tiene un formato inválido ($detail)."
+            "Recibimos una respuesta inesperada del servicio. Intenta nuevamente más tarde."
         is UnexpectedError ->
-            "Ocurrió un error inesperado al consultar el servidor ($detail)."
+            "No pudimos completar la consulta en este momento. Intenta de nuevo más tarde."
     }
 }

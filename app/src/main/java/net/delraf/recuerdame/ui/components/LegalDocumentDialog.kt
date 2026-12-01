@@ -67,37 +67,34 @@ fun LegalDocumentDialog(
 }
 
 private val PRIVACY_POLICY_TEXT = """
-Política de Privacidad — RecuerdaME v2.0.0
+Política de Privacidad — RecuerdaME
 
-1. Responsable y Principio de Privacidad Local
-RecuerdaME almacena todas tus tareas, descripciones, fechas y recordatorios periódicos exclusivamente en la base de datos SQLite local de tu dispositivo (recuerdame_database.db) y tus preferencias en Jetpack DataStore. No requiere registro de cuenta, correo electrónico ni contraseña, y jamás envía ni vende tus tareas a servidores externos.
+1. Tus tareas siempre son tuyas y viven en tu teléfono
+RecuerdaME guarda todas tus tareas, descripciones, fechas y recordatorios únicamente en la memoria privada de tu dispositivo. No necesitas crear una cuenta, no pedimos correo ni contraseña, y jamás enviamos, vendemos ni compartimos tus actividades con terceros.
 
-2. Conexiones con delraf.net
-La aplicación únicamente realiza consultas de solo lectura hacia https://delraf.net/apps/recuerdame/ para verificar nuevas versiones disponibles (update.json), descargar las notas de cambios (changelog.md) o el paquete APK solicitado por ti, y consultar el Mensaje del Día (motd.json). Durante estas consultas no se envían identificadores personales ni el contenido de tus tareas. Puedes desactivar las consultas automáticas en cualquier momento desde Configuración.
+2. Qué ocurre cuando buscas actualizaciones o ves el Mensaje del Día
+Cuando revisas si hay una nueva versión o consultas el Mensaje del Día, RecuerdaME únicamente descarga esa información general para mostrártela. En ningún momento se envían tus tareas ni datos personales. Si prefieres usar la app sin conexión, puedes desactivar estas revisiones automáticas desde Configuración.
 
-3. Paquetes de Respaldo (Exportar / Importar)
-Cuando exportas tus tareas, la aplicación genera un archivo comprimido .zip en la ubicación que tú elijas mediante el selector oficial de archivos de Android (Storage Access Framework). Tú conservas el control total sobre dónde almacenar o compartir ese archivo y puedes restaurarlo en otro dispositivo verificando su integridad SHA-256.
+3. Copias de seguridad bajo tu control
+Al guardar una copia de seguridad, tú eliges exactamente en qué carpeta o servicio personal guardarla mediante el selector de archivos de tu teléfono. Cuando la restauras en el mismo dispositivo o en uno nuevo, la aplicación verifica automáticamente que el archivo esté completo y sin daños.
 
-4. Permisos de Android utilizados
-• INTERNET / ACCESS_NETWORK_STATE: consultar actualizaciones y mensaje del día en delraf.net.
-• POST_NOTIFICATIONS / SCHEDULE_EXACT_ALARM / RECEIVE_BOOT_COMPLETED: mostrar recordatorios puntuales y restaurar alarmas al reiniciar el teléfono.
-• REQUEST_INSTALL_PACKAGES: permitir instalar una actualización descargada voluntariamente.
+4. Para qué pedimos permisos en tu teléfono
+• Internet: solo para comprobar si hay mejoras disponibles y mostrar el Mensaje del Día.
+• Notificaciones y recordatorios: para avisarte puntualmente de tus tareas pendientes, incluso si reinicias tu teléfono.
+• Instalación de actualizaciones: únicamente si decides descargar e instalar una nueva versión desde la app.
 
-Documento completo disponible en docs/usuario/POLITICA_DE_PRIVACIDAD.md.
+Puedes consultar la versión completa en la documentación de usuario del proyecto.
 """.trimIndent()
 
 private val TERMS_AND_CONDITIONS_TEXT = """
-Términos y Condiciones de Uso — RecuerdaME v2.0.0
+Términos y Condiciones de Uso — RecuerdaME
 
-1. Aceptación y Alcance
-RecuerdaME es una aplicación móvil gratuita de organización personal y recordatorios desarrollada por el equipo de proyecto (Angel de los Reyes Faz, Carolina Martínez Gutiérrez, Zayda Yareth Pérez Flores y Rodrigo Daniel Hurtado Pérez).
+1. Bienvenida y uso de la aplicación
+RecuerdaME es una aplicación gratuita pensada para ayudarte a organizar tus actividades y recordatorios diarios de forma sencilla y segura, creada por Angel de los Reyes Faz, Carolina Martínez Gutiérrez, Zayda Yareth Pérez Flores y Rodrigo Daniel Hurtado Pérez.
 
-2. Almacenamiento y Respaldo de Información
-Debido a que la información reside localmente en tu dispositivo, la conservación de tus tareas ante pérdida, daño o cambio de teléfono depende de los paquetes de respaldo que exportes periódicamente desde Configuración.
+2. Cuidado de tu información y copias de seguridad
+Como todas tus tareas se guardan directamente en tu teléfono y no en una nube automática, te recomendamos guardar una copia de seguridad desde Configuración antes de cambiar, reiniciar o formatear tu dispositivo.
 
-3. Actualizaciones y Avisos desde delraf.net
-El módulo de actualización y el Mensaje del Día dependen de la disponibilidad del servidor delraf.net. Si no hay conexión a Internet o el recurso se encuentra deshabilitado, las funciones principales de gestión de tareas y recordatorios siguen operando sin restricciones en modo offline.
-
-4. Uso Adecuado
-El usuario se compromete a utilizar la aplicación de forma lícita y a verificar la procedencia oficial de los paquetes de actualización e importación utilizados.
+3. Actualizaciones y Mensaje del Día
+Las novedades, actualizaciones y mensajes del día dependen de la disponibilidad del servicio en línea. Si no tienes Internet o el servicio está en mantenimiento, podrás seguir creando, editando y recordando todas tus tareas con total normalidad.
 """.trimIndent()

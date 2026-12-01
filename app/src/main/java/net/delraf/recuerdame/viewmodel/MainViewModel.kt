@@ -584,7 +584,7 @@ class MainViewModel(
             _uiState.update {
                 it.copy(
                     pendingBackupPackage = null,
-                    userMessage = "Se importaron $importedCount tarea(s) desde el respaldo."
+                    userMessage = "¡Listo! Se restauraron $importedCount tarea(s) desde tu copia de seguridad."
                 )
             }
         }

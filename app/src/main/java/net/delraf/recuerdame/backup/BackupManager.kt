@@ -63,12 +63,12 @@ object BackupManager {
             }
 
             BackupOperationResult.Success(
-                message = "Respaldo exportado correctamente (${tasks.size} tarea(s)).",
+                message = "¡Copia de seguridad guardada con éxito! (${tasks.size} tarea(s)).",
                 taskCount = tasks.size
             )
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             BackupOperationResult.Error(
-                "No se pudo generar el paquete de respaldo: ${e.message ?: "error de escritura"}."
+                "No pudimos guardar tu copia de seguridad. Verifica el espacio disponible e intenta de nuevo."
             )
         }
     }
@@ -94,15 +94,15 @@ object BackupManager {
             }
 
             val rawManifest = manifestBytes
-                ?: return Result.failure(IllegalArgumentException("El paquete no contiene $MANIFEST_ENTRY."))
+                ?: return Result.failure(IllegalArgumentException("El archivo elegido no es una copia de seguridad válida de RecuerdaME."))
             val rawTasks = tasksBytes
-                ?: return Result.failure(IllegalArgumentException("El paquete no contiene $TASKS_ENTRY."))
+                ?: return Result.failure(IllegalArgumentException("El archivo elegido no contiene tareas de RecuerdaME."))
 
             val manifest = parseManifest(String(rawManifest, StandardCharsets.UTF_8))
             if (manifest.formatVersion > CURRENT_FORMAT_VERSION) {
                 return Result.failure(
                     IllegalStateException(
-                        "Este respaldo requiere una versión más reciente de RecuerdaME (formato v${manifest.formatVersion})."
+                        "Esta copia de seguridad se creó con una versión más nueva de RecuerdaME. Actualiza la app antes de restaurarla."
                     )
                 )
             }
@@ -110,16 +110,16 @@ object BackupManager {
             val actualSha = sha256Hex(rawTasks)
             if (!actualSha.equals(manifest.tasksSha256, ignoreCase = true)) {
                 return Result.failure(
-                    SecurityException("El paquete de respaldo está dañado o fue alterado (SHA-256 no coincide).")
+                    SecurityException("Esta copia de seguridad parece estar dañada o incompleta y no se pudo restaurar.")
                 )
             }
 
             val tasks = parseTasks(String(rawTasks, StandardCharsets.UTF_8))
             Result.success(ParsedBackupPackage(manifest = manifest, tasks = tasks))
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             Result.failure(
                 IllegalArgumentException(
-                    "Paquete de respaldo inválido: ${e.message ?: "archivo no reconocido"}."
+                    "No pudimos abrir este archivo como una copia de seguridad válida de RecuerdaME."
                 )
             )
         }

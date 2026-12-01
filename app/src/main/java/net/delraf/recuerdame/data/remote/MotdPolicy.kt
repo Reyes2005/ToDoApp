@@ -5,8 +5,8 @@ package net.delraf.recuerdame.data.remote
  */
 enum class MotdDisplayMode(val label: String, val description: String) {
     ALWAYS("Siempre", "Muestra el mensaje cada vez que abres RecuerdaME."),
-    ON_UPDATE("Solo al actualizarse", "Muestra el mensaje únicamente cuando hay un aviso nuevo en delraf.net."),
-    NEVER("Nunca", "Oculta la consulta automática al iniciar (puedes consultarlo en Configuración).");
+    ON_UPDATE("Solo al actualizarse", "Solo cuando haya un aviso o consejo nuevo para ti."),
+    NEVER("Nunca", "No mostrar al abrir (siempre podrás verlo desde Configuración).");
 
     companion object {
         fun fromStored(raw: String?): MotdDisplayMode {

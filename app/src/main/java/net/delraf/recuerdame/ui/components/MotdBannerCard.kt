@@ -154,7 +154,7 @@ fun MotdDialog(
                         )
                         Spacer(modifier = Modifier.height(10.dp))
                         Text(
-                            text = "Publicado en delraf.net · ${state.motd.updatedAt}",
+                            text = "Mensaje vigente · ${state.motd.updatedAt.take(10)}",
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )

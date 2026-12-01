@@ -17,11 +17,11 @@ data class BackupManifest(
 enum class ImportMode(val title: String, val description: String) {
     MERGE(
         title = "Combinar con mis tareas actuales",
-        description = "Conserva tus tareas actuales y agrega las del respaldo evitando duplicados exactos."
+        description = "Conserva tus tareas actuales y agrega las de la copia de seguridad sin repetir las que ya tienes."
     ),
     REPLACE(
         title = "Reemplazar todo el listado",
-        description = "Borra las tareas actuales del dispositivo y restaura exactamente las del respaldo."
+        description = "Sustituye tu lista actual por las tareas guardadas en la copia de seguridad."
     )
 }
 

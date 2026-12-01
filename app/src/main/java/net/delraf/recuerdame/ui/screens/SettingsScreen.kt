@@ -115,15 +115,15 @@ fun SettingsScreen(
         ) {
             SettingsSectionCard(
                 icon = Icons.Outlined.SystemUpdate,
-                title = "Actualizaciones (delraf.net)"
+                title = "Actualizaciones"
             ) {
                 Text(
-                    text = "Versión instalada: v${BuildConfig.VERSION_NAME} (código ${BuildConfig.VERSION_CODE})",
+                    text = "Versión actual: ${BuildConfig.VERSION_NAME}",
                     style = MaterialTheme.typography.bodyMedium
                 )
                 uiState.settings.lastUpdateCheckMillis?.let { lastCheck ->
                     Text(
-                        text = "Última comprobación: ${formatDateTime(lastCheck)}",
+                        text = "Última revisión: ${formatDateTime(lastCheck)}",
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -146,7 +146,7 @@ fun SettingsScreen(
                             style = MaterialTheme.typography.bodyLarge
                         )
                         Text(
-                            text = "Consulta update.json automáticamente al iniciar la app",
+                            text = "Revisa automáticamente si hay mejoras disponibles al abrir RecuerdaME",
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -170,7 +170,7 @@ fun SettingsScreen(
 
             SettingsSectionCard(
                 icon = Icons.Outlined.Campaign,
-                title = "Mensaje del Día (MOTD)"
+                title = "Mensaje del Día"
             ) {
                 MotdDisplayMode.entries.forEach { mode ->
                     Row(
@@ -203,23 +203,23 @@ fun SettingsScreen(
                     shape = RoundedCornerShape(10.dp),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Consultar mensaje del día ahora")
+                    Text("Ver mensaje del día ahora")
                 }
             }
 
             SettingsSectionCard(
                 icon = Icons.Outlined.Backup,
-                title = "Respaldo y Migración de Tareas"
+                title = "Copia de Seguridad"
             ) {
                 Text(
-                    text = "Exporta todas tus tareas y recordatorios en un paquete .zip para cambiar de dispositivo o restaurarlos cuando lo necesites.",
+                    text = "Guarda una copia de tus tareas y recordatorios para llevarlos a otro teléfono o recuperarlos cuando lo necesites.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 uiState.settings.lastBackupMillis?.let { lastBackup ->
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "Último respaldo exportado: ${formatDateTime(lastBackup)}",
+                        text = "Última copia guardada: ${formatDateTime(lastBackup)}",
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.primary
                     )
@@ -242,7 +242,7 @@ fun SettingsScreen(
                             modifier = Modifier.size(16.dp)
                         )
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Exportar")
+                        Text("Guardar copia")
                     }
                     OutlinedButton(
                         onClick = onImportBackupClick,
@@ -255,7 +255,7 @@ fun SettingsScreen(
                             modifier = Modifier.size(16.dp)
                         )
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Importar")
+                        Text("Restaurar")
                     }
                 }
             }
@@ -265,8 +265,8 @@ fun SettingsScreen(
                 title = "Recordatorios y Permisos"
             ) {
                 Text(
-                    text = "• Notificaciones: ${if (hasNotificationPermission) "Habilitadas" else "Pendiente de permiso"}\n" +
-                        "• Alarmas exactas: ${if (canScheduleExactAlarms) "Habilitadas" else "Modo aproximado (permiso opcional)"}",
+                    text = "• Notificaciones: ${if (hasNotificationPermission) "Activadas" else "Pendiente de permiso"}\n" +
+                        "• Recordatorios puntuales: ${if (canScheduleExactAlarms) "Activados" else "Modo aproximado (puedes mejorar la precisión en ajustes)"}",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -276,7 +276,7 @@ fun SettingsScreen(
                     shape = RoundedCornerShape(10.dp),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Ajustar permisos en Android")
+                    Text("Ajustar permisos del teléfono")
                 }
             }
 
