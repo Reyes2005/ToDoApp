@@ -1,55 +1,53 @@
-# RecuerdaME v2.0.0 — Gestión de Tareas, Recordatorios y Respaldos en Android
+# RecuerdaME — Tu app diaria de tareas y recordatorios para Android
 
-Aplicación nativa para Android (`net.delraf.recuerdame`) desarrollada en **Kotlin** con **Jetpack Compose (Material 3)**, **Room Database (SQLite v2)**, **Jetpack DataStore**, **AlarmManager**, **OkHttp** y **CommonMark**, bajo arquitectura **MVVM + Repository**.
-
----
-
-## Características Principales
-
-1. **Identidad Formal y Branding Cempasúchil**: Nombre oficial **RecuerdaME**, *Adaptive Icon* multicapa (flor de cempasúchil con verificación central sobre morado nocturno) y *Splash Screen* oficial (`androidx.core:core-splashscreen`).
-2. **Gestión Completa de Tareas**: Alta con validación de título obligatorio, edición, búsqueda en tiempo real, filtros (*Todas*, *Pendientes*, *Completadas*, *Con recordatorio*), progreso animado y pantalla *Empty State*.
-3. **Recordatorios por Fecha/Hora y Periódicos**: Programación exacta mediante `AlarmManager`, repeticiones cada *N* minutos, horas, días, semanas o meses, acción *"Marcar completada"* desde la notificación y restauración tras reinicio (`BOOT_COMPLETED`).
-4. **Actualizador Integrado + Changelog Web (`delraf.net`)**: Consulta `update.json` en `https://delraf.net/apps/recuerdame/`, renderiza `changelog.md` como HTML5 dentro de un `WebView` seguro y descarga/instala el `.apk` verificando su firma SHA-256.
-5. **Mensaje del Día (MOTD)**: Consulta `motd.json` en `delraf.net` con frecuencia configurable (*Siempre*, *Solo al actualizarse* o *Nunca*).
-6. **Respaldos Portables (`.zip`)**: Exportación e importación de tareas mediante *Storage Access Framework (SAF)* con verificación de integridad `SHA-256` y modos *Combinar* o *Reemplazar todo*.
-7. **Manejo Explícito de Errores y Tema Claro/Oscuro**: Mensajes claros ante ausencia de Internet, recursos deshabilitados, `403`, `404`, `500` y JSON inválido, además de soporte para tema Claro, Oscuro y Sistema.
+**RecuerdaME** es una aplicación para Android pensada para ayudarte a organizar tus pendientes y no olvidar lo importante. Inspirada en la calidez de la flor de cempasúchil mexicana, combina un diseño moderno en tonos claros y oscuros con almacenamiento 100% privado en tu teléfono, recordatorios periódicos, copias de seguridad portables, Mensaje del Día y novedades de actualización integradas.
 
 ---
 
-## Empaquetado Instalable (`.apk`)
+## Lo que puedes hacer con RecuerdaME
 
-* **Archivo listo para distribución:** [`RecuerdaME-v2.0.0.apk`](./RecuerdaME-v2.0.0.apk)
-* **Peso (Release optimizado con R8):** `1.96 MB` (`2,056,313 bytes`)
-* **SHA-256:** `e60b1162bb15ce8941bf8dda6f4169876585981f34a74c90f8ec6024e9061a53`
+1. **Organizar tus tareas con claridad**: Crea pendientes con título y notas, encuéntralos al instante con el buscador, fíltralos por estado y sigue tu avance con la barra de progreso.
+2. **Programar recordatorios puntuales y periódicos**: Recibe notificaciones en la fecha y hora que elijas o repítelas automáticamente cada ciertos minutos, horas, días, semanas o meses, incluso si reinicias tu teléfono.
+3. **Llevar tus tareas a otro teléfono**: Guarda una copia de seguridad desde Configuración y restáurala cuando quieras (*combinando* o *reemplazando* tu lista).
+4. **Mantenerte al día**: Consulta novedades, busca nuevas versiones desde la app y elige cómo ver el Mensaje del Día (*Siempre*, *Solo al actualizarse* o *Nunca*).
+5. **Usarla en Modo Claro u Oscuro**: Cambia la apariencia entre Claro, Oscuro o el tema de tu teléfono, con total tranquilidad aunque no tengas conexión a Internet.
 
 ---
 
-## Documentación Organizada (`docs/`)
+## Descarga e Instalación (`.apk`)
 
-### Manuales de Usuario (`docs/usuario/`)
-* [`docs/usuario/MANUAL_DE_USUARIO.md`](./docs/usuario/MANUAL_DE_USUARIO.md): Guía paso a paso para usuarios finales.
-* [`docs/usuario/POLITICA_DE_PRIVACIDAD.md`](./docs/usuario/POLITICA_DE_PRIVACIDAD.md): Política completa de privacidad y resumen ejecutivo de 2 párrafos.
-* [`docs/usuario/TERMINOS_Y_CONDICIONES.md`](./docs/usuario/TERMINOS_Y_CONDICIONES.md): Términos y condiciones de uso.
+* **Paquete listo para Android 7.0+:** [`RecuerdaME-v2.0.0.apk`](./RecuerdaME-v2.0.0.apk)
+* **Peso aproximado:** `1.96 MB` (`2,056,313 bytes`)
+* **SHA-256:** `f04822952124c2a557331a22d401925020953c6828c761c647fcf0bfc03339a5`
 
-### Manuales Técnicos (`docs/tecnico/`)
-* [`docs/tecnico/ARQUITECTURA_Y_CONTEXTO.md`](./docs/tecnico/ARQUITECTURA_Y_CONTEXTO.md): Arquitectura por capas, paquetes y matriz de cumplimiento.
-* [`docs/tecnico/REQUERIMIENTOS_Y_STACK.md`](./docs/tecnico/REQUERIMIENTOS_Y_STACK.md): Entorno, dependencias, R8 y comandos de compilación.
-* [`docs/tecnico/GUIA_TECNICA.md`](./docs/tecnico/GUIA_TECNICA.md): Guía técnica detallada de Kotlin, patrones de diseño, Room v2, AlarmManager, red y respaldos.
-* [`docs/tecnico/ESPECIFICACION_SERVIDOR_DELRAF.md`](./docs/tecnico/ESPECIFICACION_SERVIDOR_DELRAF.md): Contrato de archivos y endpoints en `delraf.net` (`update.json`, `changelog.md`, `motd.json`) y matriz de pruebas de error.
-* [`docs/tecnico/EQUIPO_Y_ROLES.md`](./docs/tecnico/EQUIPO_Y_ROLES.md): Organigrama, justificación de roles y guía de estudio para cada integrante.
+---
+
+## Guías y Documentación (`docs/`)
+
+### Para Usuarios (`docs/usuario/`)
+* [`docs/usuario/MANUAL_DE_USUARIO.md`](./docs/usuario/MANUAL_DE_USUARIO.md): Guía sencilla paso a paso para usar todas las funciones.
+* [`docs/usuario/POLITICA_DE_PRIVACIDAD.md`](./docs/usuario/POLITICA_DE_PRIVACIDAD.md): Cómo cuidamos tus datos y privacidad.
+* [`docs/usuario/TERMINOS_Y_CONDICIONES.md`](./docs/usuario/TERMINOS_Y_CONDICIONES.md): Condiciones de uso de la aplicación.
+
+### Para el Equipo Técnico (`docs/tecnico/`)
+* [`docs/tecnico/ARQUITECTURA_Y_CONTEXTO.md`](./docs/tecnico/ARQUITECTURA_Y_CONTEXTO.md): Arquitectura MVVM + Repository, módulos y cumplimiento.
+* [`docs/tecnico/REQUERIMIENTOS_Y_STACK.md`](./docs/tecnico/REQUERIMIENTOS_Y_STACK.md): Entorno, librerías, R8 y comandos de compilación.
+* [`docs/tecnico/GUIA_TECNICA.md`](./docs/tecnico/GUIA_TECNICA.md): Guía de desarrollo en Kotlin, patrones de diseño, Room v2, AlarmManager, red y respaldos.
+* [`docs/tecnico/ESPECIFICACION_SERVIDOR_DELRAF.md`](./docs/tecnico/ESPECIFICACION_SERVIDOR_DELRAF.md): Contrato de archivos para `delraf.net` (`update.json`, `changelog.md`, `motd.json`) y matriz de pruebas.
+* [`docs/tecnico/EQUIPO_Y_ROLES.md`](./docs/tecnico/EQUIPO_Y_ROLES.md): Roles, justificación y temario de cada integrante.
 
 ### Presentación (`docs/presentacion/`)
-* [`docs/presentacion/CONTENIDO_SLIDES.md`](./docs/presentacion/CONTENIDO_SLIDES.md): Contenido de los Slides #2 al #8 (resumen, dev team, cotización Google Play Console, 2 code snippets de patrones de diseño, 3 interfaces sin texto de prueba, 2 párrafos de privacidad y guión de demo).
+* [`docs/presentacion/CONTENIDO_SLIDES.md`](./docs/presentacion/CONTENIDO_SLIDES.md): Contenido completo para los Slides #2 al #8.
 
 ---
 
-## Comandos Rápidos desde Terminal
+## Compilación y Pruebas desde Terminal
 
 ```powershell
-# Ejecutar pruebas unitarias (19 pruebas en 6 suites)
+# Ejecutar suite de pruebas unitarias
 .\gradlew.bat testDebugUnitTest
 
-# Compilar el APK Release optimizado con R8
+# Compilar APK Release optimizado con R8
 .\gradlew.bat assembleRelease
 
 # Instalar en dispositivo conectado por ADB

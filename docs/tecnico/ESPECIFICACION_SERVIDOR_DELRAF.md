@@ -66,23 +66,27 @@ Get-FileHash .\RecuerdaME-v2.0.0.apk -Algorithm SHA256
 
 ### 2.2. `changelog.md` (`https://delraf.net/apps/recuerdame/changelog.md`)
 
-La aplicación descarga este archivo como texto Markdown, lo procesa con CommonMark (soporte de encabezados, listas, negritas, tablas GFM, citas, código y tachado) y lo renderiza en HTML5 dentro de un `WebView` estilizado con los colores de RecuerdaME.
+La aplicación descarga este archivo como texto Markdown, lo procesa con CommonMark (soporte de encabezados, listas, negritas, tablas GFM, citas, código y tachado) y lo renderiza en HTML5 dentro de un `WebView` estilizado con los colores de RecuerdaME. **El texto debe mantenerse amigable y claro para el usuario final (sin tecnicismos internos).**
 
 Ejemplo listo para publicar:
 
 ```markdown
-# Novedades en RecuerdaME
+# ¡Bienvenido a RecuerdaME!
 
-## Versión 2.0.0 (Lanzamiento Oficial)
-- **Nueva identidad visual Cempasúchil**: Diseño Material 3 con soporte para Modo Claro y Modo Oscuro.
-- **Recordatorios inteligentes**: Programa alertas por fecha y hora o repeticiones periódicas (cada N minutos, horas, días, semanas o meses).
-- **Respaldos portables (.zip)**: Exporta e importa todas tus tareas con verificación de integridad SHA-256.
-- **Actualizador integrado y Mensaje del Día**: Consulta novedades y avisos directamente desde `delraf.net`.
+## Novedades de la versión 2.0.0
+Esta actualización marca el lanzamiento oficial de **RecuerdaME**, diseñada para acompañarte cada día y ayudarte a no olvidar lo importante.
 
-| Componente | Estado |
+- **Nueva imagen inspirada en el cempasúchil**: Estrenamos logotipo, pantalla de bienvenida y modos **Claro** y **Oscuro** para mayor comodidad visual.
+- **Recordatorios inteligentes y periódicos**: Elige la fecha y hora exacta de tus avisos o prográmalos para que se repitan cada ciertos minutos, horas, días, semanas o meses.
+- **Copias de seguridad portables**: Guarda una copia de tus tareas y restáurala fácilmente si cambias de teléfono.
+- **Buscador y filtros rápidos**: Encuentra cualquier pendiente al instante por título, notas o recordatorios activos.
+- **Mensaje del Día y novedades integradas**: Recibe consejos útiles y entérate cuando haya mejoras disponibles directamente desde Configuración.
+
+| Lo que encuentras en esta versión | Disponibilidad |
 | :--- | :--- |
-| Base de datos SQLite | Room v2 con migración segura |
-| Privacidad | 100% almacenamiento local sin cuentas |
+| Tareas y recordatorios sin conexión | Siempre disponible |
+| Copias de seguridad (Guardar / Restaurar) | Incluido en Configuración |
+| Privacidad total en tu dispositivo | 100% sin cuentas ni registros |
 ```
 
 ---
@@ -94,8 +98,8 @@ Ejemplo listo para publicar:
   "enabled": true,
   "disabledMessage": "",
   "id": "motd-2026-12-01-bienvenida",
-  "title": "¡Bienvenido a RecuerdaME v2.0.0!",
-  "message": "Recuerda realizar un respaldo .zip desde Configuración si vas a cambiar de dispositivo. Tus datos siempre permanecen en tus manos.",
+  "title": "¡Hola! Bienvenido a RecuerdaME",
+  "message": "Tip del día: Si vas a cambiar de teléfono, recuerda guardar una copia de tus tareas desde Configuración para llevar tus recordatorios contigo.",
   "type": "tip",
   "updatedAt": "2026-12-01T12:00:00Z",
   "expiresAt": null

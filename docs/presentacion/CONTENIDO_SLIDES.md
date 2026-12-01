@@ -6,23 +6,23 @@
 
 ## Slide #2. RESUMEN
 
-**Título:** **RecuerdaME v2.0.0 — Organiza tu día, recuerda lo importante**
+**Título:** **RecuerdaME 2.0.0 — Organiza tu día, recuerda lo importante**
 
 **Párrafo de lanzamiento:**
-**RecuerdaME** es una aplicación móvil nativa para Android pensada para transformar la gestión diaria de pendientes en una experiencia clara, confiable y culturalmente cercana. Inspirada en la calidez de la flor de cempasúchil mexicana como símbolo de memoria y acompañamiento, **RecuerdaME** combina almacenamiento local privado en el dispositivo con recordatorios periódicos inteligentes, respaldos portables en paquetes `.zip`, mensaje del día y un actualizador integrado con notas de cambios web conectado a `delraf.net`.
+**RecuerdaME** es una aplicación móvil para Android pensada para transformar la organización diaria de pendientes en una experiencia clara, cálida y confiable. Inspirada en la flor de cempasúchil mexicana como símbolo de memoria y acompañamiento, **RecuerdaME** te permite guardar tus tareas de forma privada en tu teléfono, programar recordatorios periódicos para tus hábitos, llevar tus pendientes a un teléfono nuevo mediante copias de seguridad, leer el Mensaje del Día y mantener la app al día con novedades integradas.
 
 **Ficha técnica rápida:**
-* **Nombre comercial:** RecuerdaME (`net.delraf.recuerdame`)
-* **Versión de lanzamiento:** `2.0.0` (`versionCode = 2`)
-* **Peso aproximado del APK:** `1.96 MB` (`2,056,313 bytes`, compilación Release optimizada con R8)
-* **Compatibilidad:** Android 7.0 (API 24) hasta Android 15 (API 35)
-* **Logo oficial:** Flor de cempasúchil geométrica en tonos naranja y dorado con marca de verificación central sobre fondo morado nocturno (`#1E1633`), implementada como *Adaptive Icon* y *Splash Screen* oficial.
-* **Funcionalidades clave:**
-  1. Gestión completa de tareas (crear, buscar, filtrar, editar, completar y eliminar con confirmación).
+* **Nombre de lanzamiento:** RecuerdaME (`net.delraf.recuerdame`)
+* **Versión de lanzamiento:** `2.0.0`
+* **Peso aproximado del APK:** `1.96 MB` (`2,056,313 bytes`)
+* **Compatibilidad:** Dispositivos Android desde la versión 7.0 en adelante
+* **Logo oficial:** Flor de cempasúchil geométrica en tonos naranja y dorado con marca de verificación central sobre fondo morado nocturno, integrada como ícono de aplicación y pantalla de bienvenida.
+* **¿Qué ofrece al usuario?**
+  1. Registro rápido de tareas con búsqueda instantánea, filtros y barra de progreso.
   2. Recordatorios por fecha/hora y repeticiones periódicas (minutos, horas, días, semanas o meses).
-  3. Actualizador integrado contra `delraf.net` con *Changelog* Markdown renderizado a contenido web.
-  4. Mensaje del Día (MOTD) configurable (*Siempre*, *Solo al actualizarse* o *Nunca*).
-  5. Exportación e importación de respaldos `.zip` verificados con SHA-256.
+  3. Búsqueda de actualizaciones con vista de novedades integrada.
+  4. Mensaje del Día personalizable (*Siempre*, *Solo al actualizarse* o *Nunca*).
+  5. Copias de seguridad fáciles de guardar y restaurar al cambiar de celular.
 
 ---
 
@@ -32,10 +32,10 @@
 
 | Integrante | Rol Asignado | Justificación Personal del Rol |
 | :--- | :--- | :--- |
-| **De los Reyes Faz Angel** | **Desarrollador Principal** (*Mobile App Developer / Programmer*) | Asume la programación central en Kotlin, Jetpack Compose, integración de alarmas, cliente HTTP para `delraf.net` y empaquetado final, por su dominio práctico del ecosistema Android y la resolución técnica de extremo a extremo. |
-| **Hurtado Pérez Rodrigo Daniel** | **Arquitecto de Software** (*Software Architect*) | Diseña la separación en capas desacopladas (MVVM, Repository, DataStore, Red y Recordatorios) y define los contratos técnicos, garantizando que el proyecto sea escalable, mantenible y fácil de probar. |
-| **Martínez Gutiérrez Carolina** | **Auditora de Base de Datos** (*Database Analyst*) | Garantiza la integridad del esquema SQLite en Room v2, audita la migración `v1 → v2` sin pérdida de datos y valida la consistencia de los paquetes de respaldo JSON/ZIP, asegurando la confiabilidad de la información del usuario. |
-| **Pérez Flores Zayda Yareth** | **Auditora y Tester de UI/UX** (*UI/UX Designer & Tester*) | Supervisa la estética moderna del tema Cempasúchil, la claridad tipográfica y ortográfica sin textos de prueba, y ejecuta pruebas funcionales sobre notificaciones, errores de red y experiencia de usuario en dispositivos reales. |
+| **De los Reyes Faz Angel** | **Desarrollador Principal** (*Mobile App Developer / Programmer*) | Lidera la programación en Kotlin, Jetpack Compose, integración de recordatorios, conexión de actualizaciones y empaquetado final, por su dominio práctico del ecosistema Android y la resolución técnica de extremo a extremo. |
+| **Hurtado Pérez Rodrigo Daniel** | **Arquitecto de Software** (*Software Architect*) | Diseña la separación por capas (MVVM, Repository, Preferencias, Red, Recordatorios y Copias de Seguridad) y define los contratos entre módulos, garantizando que el proyecto sea ordenado, escalable y fácil de probar. |
+| **Martínez Gutiérrez Carolina** | **Auditora de Base de Datos** (*Database Analyst*) | Garantiza la integridad de la base de datos local SQLite (Room v2), audita la migración sin pérdida de datos y valida la consistencia de las copias de seguridad portables, asegurando la confiabilidad de la información del usuario. |
+| **Pérez Flores Zayda Yareth** | **Auditora y Tester de UI/UX** (*UI/UX Designer & Tester*) | Supervisa la estética moderna del diseño Cempasúchil, la claridad y ortografía de cada texto orientado al usuario, y realiza pruebas completas de usabilidad, recordatorios y mensajes de error en dispositivos físicos. |
 
 ---
 
@@ -46,11 +46,11 @@ Estimación comercial profesional para la publicación, puesta en producción y 
 | Concepto | Detalle | Costo Unitario / Tarifa | Subtotal (USD) | Subtotal (MXN) |
 | :--- | :--- | :--- | ---: | ---: |
 | **Registro Google Play Console (Simulado)** | Cuenta oficial de desarrollador en Google Play Console (pago único oficial de registro) | \$25.00 USD (pago único) | \$25.00 | \$500.00 |
-| **Dominio y Hosting (`delraf.net`)** | Alojamiento HTTPS anual para `update.json`, `changelog.md`, `motd.json` y descargas APK | \$45.00 USD / año | \$45.00 | \$900.00 |
-| **Arquitectura de Software y Diseño UI/UX** | Definición MVVM/Repository, identidad Cempasúchil, Adaptive Icon, Splash Screen y Tema Claro/Oscuro (20 hrs) | \$25.00 USD / hora | \$500.00 | \$10,000.00 |
-| **Desarrollo Móvil Android (Kotlin + Compose)** | Implementación CRUD, Room v2, AlarmManager, Cliente `delraf.net`, WebView Changelog y Respaldos ZIP (45 hrs) | \$28.00 USD / hora | \$1,260.00 | \$25,200.00 |
-| **Auditoría de Base de Datos y Pruebas QA** | Validación de migraciones SQLite, integridad SHA-256, pruebas unitarias y testing en dispositivos físicos (15 hrs) | \$22.00 USD / hora | \$330.00 | \$6,600.00 |
-| **Documentación, Empaquetado y Soporte Inicial** | Manuales técnico y de usuario, política de privacidad, guía de servidor y 1 mes de soporte post-entrega | Paquete fijo | \$190.00 | \$3,800.00 |
+| **Dominio y Hosting (`delraf.net`)** | Alojamiento seguro anual para notas de versión, actualizaciones y Mensaje del Día | \$45.00 USD / año | \$45.00 | \$900.00 |
+| **Arquitectura de Software y Diseño UI/UX** | Diseño de arquitectura modular, identidad Cempasúchil, ícono, pantalla de bienvenida y modo claro/oscuro (20 hrs) | \$25.00 USD / hora | \$500.00 | \$10,000.00 |
+| **Desarrollo Móvil Android (Kotlin + Compose)** | Programación de tareas, recordatorios periódicos, actualizador web, Mensaje del Día y copias de seguridad (45 hrs) | \$28.00 USD / hora | \$1,260.00 | \$25,200.00 |
+| **Auditoría de Base de Datos y Pruebas QA** | Validación de migraciones, verificación de copias de seguridad, pruebas unitarias y pruebas en dispositivos reales (15 hrs) | \$22.00 USD / hora | \$330.00 | \$6,600.00 |
+| **Documentación, Empaquetado y Soporte Inicial** | Manuales de usuario y técnicos, política de privacidad y 1 mes de soporte post-entrega | Paquete fijo | \$190.00 | \$3,800.00 |
 | **TOTAL ESTIMADO DE VENTA DEL PROYECTO** | **Entrega llave en mano con código fuente, APK Release y publicación lista** | — | **\$2,350.00 USD** | **\$47,000.00 MXN** |
 
 ---
@@ -143,19 +143,19 @@ class RoomTaskRepository(private val taskDao: TaskDao) : TaskRepository {
 
 ## Slide #6. PREVIEW (3 Interfaces Nuevas y Originales — Textos Reales para Mockup)
 
-Para los *mockups* en dispositivos Android se capturan estas **3 pantallas originales** con datos reales en español (sin *lorem ipsum*):
+Para los *mockups* en dispositivos Android se presentan **3 pantallas originales** con contenido real en español (sin *lorem ipsum*):
 
-1. **Interfaz 1 — Pantalla Principal (`HomeScreen` + Banner MOTD + Progreso)**
-   * **Encabezado:** Logo Cempasúchil + *"RecuerdaME / Organiza y recuerda tu día"* + botones de Búsqueda y Configuración.
-   * **Banner MOTD:** *"¡Bienvenido a RecuerdaME v2.0.0! — Recuerda realizar un respaldo .zip desde Configuración si vas a cambiar de dispositivo."*
-   * **Tarjeta de Progreso:** Total `4` · Pendientes `2` · Hechas `2` · Alertas `2` · Progreso general `50%`.
+1. **Interfaz 1 — Pantalla Principal (`HomeScreen` + Mensaje del Día + Progreso)**
+   * **Encabezado:** Logo Cempasúchil + *"RecuerdaME / Organiza y recuerda tu día"* + iconos de Búsqueda y Configuración.
+   * **Mensaje del Día:** *"¡Hola! Bienvenido a RecuerdaME — Tip del día: Si vas a cambiar de teléfono, recuerda guardar una copia de tus tareas desde Configuración para llevar tus recordatorios contigo."*
+   * **Resumen de Progreso:** Total `4` · Pendientes `2` · Hechas `2` · Alertas `2` · Progreso general `50%`.
    * **Tarjetas de ejemplo reales:**
-     * *"Entregar proyecto final de Móviles"* (Pendiente · Recordatorio: `Diariamente · 09:00`).
-     * *"Respaldar base de datos antes de actualizar"* (Pendiente · Recordatorio: `Cada 2 días`).
+     * *"Entregar proyecto final de Aplicaciones Móviles"* (Pendiente · Recordatorio: `Todos los días · 09:00`).
+     * *"Tomar agua y descansar la vista"* (Pendiente · Recordatorio: `Cada 2 horas`).
 2. **Interfaz 2 — Formulario de Tarea con Recordatorio Periódico (`TaskFormDialog`)**
-   * **Campos reales:** Título *"Revisar servidor delraf.net"*, Descripción *"Validar update.json, changelog.md y motd.json en producción"*, Interruptor **Recordatorio** activado, Fecha `01/12/2026`, Hora `08:30`, Periodicidad `Diariamente`, Intervalo `1 día(s)`.
-3. **Interfaz 3 — Pantalla de Configuración y Actualizador Web (`SettingsScreen` + `UpdateDialog`)**
-   * **Secciones visibles:** *Actualizaciones (delraf.net)*, *Mensaje del Día (Siempre / Solo al actualizarse / Nunca)*, *Respaldo y Migración de Tareas (Exportar / Importar)*, *Apariencia (Seguir sistema / Claro / Oscuro)* y *Política de Privacidad / Términos y Condiciones*.
+   * **Campos reales:** Título *"Pagar recibo de internet"*, Descripción *"Revisar comprobante antes de mediodía"*, Interruptor **Recordatorio** activado, Fecha `01/12/2026`, Hora `09:00`, Periodicidad `Mensualmente`, Intervalo `1 mes(es)`.
+3. **Interfaz 3 — Pantalla de Configuración (`SettingsScreen`) y Novedades (`UpdateDialog`)**
+   * **Secciones visibles:** *Actualizaciones (Buscar actualizaciones y ver novedades)*, *Mensaje del Día (Siempre / Solo al actualizarse / Nunca)*, *Copia de Seguridad (Guardar copia / Restaurar)*, *Apariencia (Seguir sistema / Claro / Oscuro)* y *Política de Privacidad / Términos y Condiciones*.
 
 ---
 
@@ -163,18 +163,18 @@ Para los *mockups* en dispositivos Android se capturan estas **3 pantallas origi
 
 **Texto listo para colocar en la diapositiva (exactamente 2 párrafos):**
 
-**RecuerdaME** respeta de forma estricta la privacidad de sus usuarios bajo un principio de almacenamiento 100% local: toda la información que registras —títulos, descripciones, fechas, horarios de recordatorios y configuraciones— se guarda exclusivamente dentro de tu dispositivo en una base de datos SQLite privada (`recuerdame_database.db`) y preferencias locales (`DataStore`). La aplicación no solicita registro de cuenta, correo electrónico, número telefónico ni datos biométricos, ni recopila analíticas o telemetría en segundo plano.
+**RecuerdaME** cuida tu privacidad desde su diseño: todas las tareas, descripciones, fechas, recordatorios y preferencias que guardas permanecen únicamente en la memoria privada de tu teléfono. La aplicación no requiere crear cuentas, no te pide correo electrónico ni teléfono, y nunca recopila información personal ni envía tus pendientes a servidores externos.
 
-Las únicas comunicaciones externas que realiza la aplicación son consultas de solo lectura hacia el servidor `https://delraf.net/apps/recuerdame/` para verificar si existen nuevas versiones (`update.json`), mostrar las notas de cambios (`changelog.md`) y consultar el Mensaje del Día (`motd.json`), sin transmitir en ningún momento tus tareas ni identificadores personales. Asimismo, cuando decides exportar un respaldo, RecuerdaME genera un paquete `.zip` protegido con verificación de integridad SHA-256 únicamente en la carpeta o servicio que tú elijas mediante el selector oficial del sistema Android (SAF), otorgándote control absoluto sobre tu información.
+Las únicas consultas a Internet que realiza la aplicación sirven para revisar si hay una versión nueva disponible, mostrarte las novedades de actualización y presentarte el Mensaje del Día; durante estas consultas solo se descarga información general y jamás se comparte tu información personal. Además, cuando guardas una copia de seguridad para cambiar de teléfono, tú eliges libremente dónde almacenarla y RecuerdaME verifica automáticamente que tu archivo esté completo y seguro al restaurarlo.
 
-**Enlace al documento completo:** [`docs/usuario/POLITICA_DE_PRIVACIDAD.md`](../usuario/POLITICA_DE_PRIVACIDAD.md) (también accesible directamente dentro de la app en *Configuración > Política de Privacidad*).
+**Enlace al documento completo:** [`docs/usuario/POLITICA_DE_PRIVACIDAD.md`](../usuario/POLITICA_DE_PRIVACIDAD.md) (también disponible dentro de la aplicación en *Configuración > Política de Privacidad*).
 
 ---
 
 ## Slide #8. DEMO (Guión de Demostración Técnica Presencial)
 
-1. **Instalación y Arranque (Angel):** Instalación del APK `RecuerdaME-v2.0.0.apk` en dispositivos Android reales; visualización del App Icon Cempasúchil en el launcher y del *Splash Screen* oficial.
-2. **CRUD, Búsqueda y Tema Claro/Oscuro (Zayda):** Creación de una tarea validando título obligatorio, búsqueda instantánea, filtros (*Todas*, *Pendientes*, *Completadas*, *Con recordatorio*), cambio a Modo Oscuro y revisión visual.
-3. **Recordatorios Periódicos (Rodrigo):** Programación de un recordatorio cercano (ej. cada 1 o 2 minutos), verificación de la notificación en barra de estado y uso de la acción *"Marcar completada"* desde la notificación.
-4. **Respaldos `.zip` y Persistencia SQLite (Carolina):** Cierre completo de la app y reapertura para comprobar persistencia; exportación de paquete `.zip`, borrado de tareas y restauración validada por SHA-256 (*Combinar* y *Reemplazar*).
-5. **Integración con `delraf.net` y Manejo de Errores (Equipo completo):** Consulta de actualizaciones con renderizado del `changelog.md` en `WebView`, consulta del Mensaje del Día en sus 3 modalidades y demostración en vivo de errores controlados (Modo Avión / sin internet, recurso deshabilitado, 403, 404 y 500).
+1. **Instalación y Bienvenida (Angel):** Instalación de `RecuerdaME-v2.0.0.apk` en teléfonos Android reales, mostrando el ícono de flor de cempasúchil y la pantalla de bienvenida.
+2. **Organización, Búsqueda y Tema Claro/Oscuro (Zayda):** Alta de tarea con validación de título, uso del buscador, filtros por estado y cambio instantáneo entre Modo Claro y Modo Oscuro.
+3. **Recordatorios Periódicos en Vivo (Rodrigo):** Programación de un recordatorio periódico cercano, recepción de la alerta en la barra de notificaciones y cierre rápido con *"Marcar completada"*.
+4. **Copia de Seguridad y Persistencia (Carolina):** Cierre completo de la app y reapertura para comprobar que las tareas se conservan; guardado de una copia de seguridad y restauración (*Combinar* y *Reemplazar*) simulando un cambio de teléfono.
+5. **Novedades, Mensaje del Día y Manejo de Errores (Equipo completo):** Revisión de actualizaciones y lectura de novedades dentro de la app, configuración del Mensaje del Día en sus 3 opciones (*Siempre*, *Solo al actualizarse*, *Nunca*) y demostración de mensajes claros ante falta de Internet, recurso pausado y errores `403`/`404`/`500`.

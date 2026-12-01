@@ -1,25 +1,21 @@
 # Términos y Condiciones de Uso — RecuerdaME
 
-**Última actualización:** 30 de noviembre de 2026  
-**Aplicación:** RecuerdaME v2.0.0 (`net.delraf.recuerdame`)
+**Última actualización:** 30 de noviembre de 2026
 
 ---
 
-## 1. Aceptación de los Términos
-Al instalar y utilizar **RecuerdaME**, aceptas los presentes Términos y Condiciones de Uso. La aplicación ha sido diseñada como herramienta gratuita de organización personal y recordatorios para dispositivos Android.
+## 1. Bienvenida y uso de la aplicación
+Al instalar y usar **RecuerdaME**, aceptas estos Términos y Condiciones. RecuerdaME es una aplicación gratuita pensada para ayudarte a recordar tus actividades diarias y organizar tus pendientes de forma sencilla en Android.
 
-## 2. Uso Permitido
-RecuerdaME está destinada a la gestión personal de actividades, listas de pendientes y recordatorios programados. El usuario se compromete a utilizar la aplicación de conformidad con la ley y sin intentar alterar su funcionamiento ni vulnerar los recursos alojados en `delraf.net`.
+## 2. Cuidado de tu información y copias de seguridad
+Para proteger tu privacidad, todas tus tareas y recordatorios se guardan únicamente en tu propio teléfono y no en cuentas en la nube. Por ello:
+* Te recomendamos guardar una **copia de seguridad** desde **Configuración > Copia de Seguridad** antes de cambiar, reiniciar de fábrica o prestar tu dispositivo.
+* El equipo creador no puede recuperar tareas perdidas si se desinstala la app o se daña el teléfono sin contar con una copia de seguridad guardada por el usuario.
 
-## 3. Almacenamiento Local y Responsabilidad sobre Respaldos
-Dado que **RecuerdaME** no utiliza servidores de nube para sincronizar ni almacenar las tareas de los usuarios, toda la información reside exclusivamente en el dispositivo del usuario. En consecuencia:
-* Es responsabilidad del usuario realizar copias de seguridad periódicas mediante la función **Exportar** (paquete `.zip`) antes de formatear, restaurar o cambiar de dispositivo.
-* El equipo de desarrollo no se hace responsable por la pérdida de datos derivada de fallos físicos del dispositivo, desinstalación voluntaria sin respaldo previo o pérdida del archivo `.zip` exportado.
+## 3. Actualizaciones y Mensaje del Día
+* Las consultas de novedades, actualizaciones y el Mensaje del Día requieren conexión a Internet y dependen de la disponibilidad del servicio en línea.
+* Si no tienes Internet o el servicio está en mantenimiento temporal, podrás seguir creando, completando y recordando todas tus tareas sin ningún problema.
+* Tú decides siempre si deseas descargar e instalar una nueva versión cuando esté disponible.
 
-## 4. Actualizaciones y Servicio en `delraf.net`
-* El actualizador integrado y el Mensaje del Día dependen de la disponibilidad del servidor `https://delraf.net/apps/recuerdame/`.
-* Ante ausencia de Internet o mantenimiento temporal del servidor, las funciones principales de gestión de tareas, recordatorios locales y respaldos continúan funcionando sin interrupción.
-* El usuario decide libremente si desea descargar e instalar las nuevas versiones ofrecidas por el actualizador.
-
-## 5. Propiedad Intelectual
-El nombre **RecuerdaME**, su identidad visual basada en la flor de cempasúchil, su código fuente y su documentación pertenecen a su equipo de autores: **Angel de los Reyes Faz**, **Carolina Martínez Gutiérrez**, **Zayda Yareth Pérez Flores** y **Rodrigo Daniel Hurtado Pérez**.
+## 4. Autoría
+**RecuerdaME**, su identidad visual inspirada en la flor de cempasúchil, su código y sus guías de uso fueron creados por **Angel de los Reyes Faz**, **Carolina Martínez Gutiérrez**, **Zayda Yareth Pérez Flores** y **Rodrigo Daniel Hurtado Pérez**.
