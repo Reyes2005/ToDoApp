@@ -80,11 +80,18 @@ class MainActivity : ComponentActivity() {
             }
 
             val exportLauncher = rememberLauncherForActivityResult(
-                contract = ActivityResultContracts.CreateDocument("application/zip")
+                contract = ActivityResultContracts.CreateDocument("application/json")
             ) { uri: Uri? ->
                 uri?.let { targetUri ->
-                    contentResolver.openOutputStream(targetUri)?.let { stream ->
-                        viewModel.exportBackup(stream)
+                    try {
+                        val stream = contentResolver.openOutputStream(targetUri, "wt")
+                        if (stream != null) {
+                            viewModel.exportBackup(stream)
+                        } else {
+                            viewModel.reportUserMessage("No se pudo abrir la ubicación elegida para guardar la copia.")
+                        }
+                    } catch (_: Exception) {
+                        viewModel.reportUserMessage("No pudimos escribir la copia en la ubicación seleccionada.")
                     }
                 }
             }
@@ -93,8 +100,15 @@ class MainActivity : ComponentActivity() {
                 contract = ActivityResultContracts.OpenDocument()
             ) { uri: Uri? ->
                 uri?.let { sourceUri ->
-                    contentResolver.openInputStream(sourceUri)?.let { stream ->
-                        viewModel.previewBackupImport(stream)
+                    try {
+                        val stream = contentResolver.openInputStream(sourceUri)
+                        if (stream != null) {
+                            viewModel.previewBackupImport(stream)
+                        } else {
+                            viewModel.reportUserMessage("No se pudo leer el archivo seleccionado.")
+                        }
+                    } catch (_: Exception) {
+                        viewModel.reportUserMessage("No pudimos abrir el archivo seleccionado. Verifica que siga disponible.")
                     }
                 }
             }
@@ -122,7 +136,7 @@ class MainActivity : ComponentActivity() {
                             exportLauncher.launch(BackupManager.suggestedBackupFileName())
                         },
                         onImportBackupClick = {
-                            importLauncher.launch(arrayOf("application/zip", "application/octet-stream", "*/*"))
+                            importLauncher.launch(arrayOf("*/*"))
                         },
                         onOpenSystemAlarmSettings = { openAppNotificationOrAlarmSettings() },
                         onThemeModeChange = viewModel::setThemeMode,
@@ -176,6 +190,7 @@ class MainActivity : ComponentActivity() {
                 uiState.pendingBackupPackage?.let { pkg ->
                     BackupImportDialog(
                         backupPackage = pkg,
+                        currentTaskCount = uiState.totalCount,
                         onConfirmImport = viewModel::confirmBackupImport,
                         onDismiss = viewModel::dismissBackupImportDialog
                     )

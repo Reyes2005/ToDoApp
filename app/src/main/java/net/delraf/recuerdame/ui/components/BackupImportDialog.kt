@@ -6,7 +6,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Restore
+import androidx.compose.material.icons.outlined.Verified
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -27,6 +27,7 @@ import java.util.Locale
 @Composable
 fun BackupImportDialog(
     backupPackage: ParsedBackupPackage,
+    currentTaskCount: Int,
     onConfirmImport: (ImportMode) -> Unit,
     onDismiss: () -> Unit
 ) {
@@ -38,51 +39,61 @@ fun BackupImportDialog(
         shape = RoundedCornerShape(22.dp),
         icon = {
             Icon(
-                imageVector = Icons.Outlined.Restore,
+                imageVector = Icons.Outlined.Verified,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary
             )
         },
         title = {
-            Text(text = "Restaurar copia de seguridad")
+            Text(text = "Archivo compatible listo")
         },
         text = {
             Column(modifier = Modifier.fillMaxWidth()) {
                 Text(
-                    text = "Copia de seguridad verificada y lista para restaurar.",
+                    text = "✓ Copia verificada de RecuerdaME",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "• Tareas encontradas: ${backupPackage.tasks.size}\n" +
+                    text = "• Tareas incluidas: ${backupPackage.tasks.size}\n" +
                         "• Guardada el: $exportedDate\n" +
-                        "• Creada con: ${backupPackage.manifest.appName} ${backupPackage.manifest.appVersion}",
+                        "• Versión de origen: ${backupPackage.manifest.appName} ${backupPackage.manifest.appVersion}",
                     style = MaterialTheme.typography.bodyMedium
                 )
                 Spacer(modifier = Modifier.height(14.dp))
-                Text(
-                    text = "¿Cómo deseas restaurar estas tareas?",
-                    style = MaterialTheme.typography.titleMedium
-                )
-                Spacer(modifier = Modifier.height(10.dp))
-                Button(
-                    onClick = { onConfirmImport(ImportMode.MERGE) },
-                    shape = RoundedCornerShape(10.dp),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text(ImportMode.MERGE.title)
-                }
-                Spacer(modifier = Modifier.height(6.dp))
-                OutlinedButton(
-                    onClick = { onConfirmImport(ImportMode.REPLACE) },
-                    shape = RoundedCornerShape(10.dp),
-                    colors = ButtonDefaults.outlinedButtonColors(
-                        contentColor = MaterialTheme.colorScheme.error
-                    ),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text(ImportMode.REPLACE.title)
+                if (currentTaskCount == 0) {
+                    Button(
+                        onClick = { onConfirmImport(ImportMode.MERGE) },
+                        shape = RoundedCornerShape(10.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text("Importar ${backupPackage.tasks.size} tarea(s)")
+                    }
+                } else {
+                    Text(
+                        text = "¿Cómo deseas restaurar estas tareas?",
+                        style = MaterialTheme.typography.titleMedium
+                    )
+                    Spacer(modifier = Modifier.height(10.dp))
+                    Button(
+                        onClick = { onConfirmImport(ImportMode.MERGE) },
+                        shape = RoundedCornerShape(10.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text("Importar y combinar (recomendado)")
+                    }
+                    Spacer(modifier = Modifier.height(6.dp))
+                    OutlinedButton(
+                        onClick = { onConfirmImport(ImportMode.REPLACE) },
+                        shape = RoundedCornerShape(10.dp),
+                        colors = ButtonDefaults.outlinedButtonColors(
+                            contentColor = MaterialTheme.colorScheme.error
+                        ),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text("Reemplazar mi lista actual")
+                    }
                 }
             }
         },
