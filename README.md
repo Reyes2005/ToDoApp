@@ -1,16 +1,16 @@
-# RecuerdaME — Tu app diaria de tareas y recordatorios para Android
+# RecuerdaME — Gestión de Tareas y Recordatorios en Android
 
-**RecuerdaME** es una aplicación para Android pensada para ayudarte a organizar tus pendientes y no olvidar lo importante. Inspirada en la calidez de la flor de cempasúchil mexicana, combina un diseño moderno en tonos claros y oscuros con almacenamiento 100% privado en tu teléfono, recordatorios periódicos, copias de seguridad portables, Mensaje del Día y novedades de actualización integradas.
+**RecuerdaME** es una aplicación nativa para Android diseñada para organizar actividades diarias y recordatorios con almacenamiento local privado en el dispositivo, avisos periódicos, copias de seguridad portables, Mensaje del Día y verificación de actualizaciones integrada.
 
 ---
 
-## Lo que puedes hacer con RecuerdaME
+## Funcionalidades Principales
 
-1. **Organizar tus tareas con claridad**: Crea pendientes con título y notas, encuéntralos al instante con el buscador, fíltralos por estado y sigue tu avance con la barra de progreso.
-2. **Programar recordatorios puntuales y periódicos**: Recibe notificaciones en la fecha y hora que elijas o repítelas automáticamente cada ciertos minutos, horas, días, semanas o meses, incluso si reinicias tu teléfono.
-3. **Llevar tus tareas a otro teléfono**: Guarda una copia de seguridad desde Configuración y restáurala cuando quieras (*combinando* o *reemplazando* tu lista).
-4. **Mantenerte al día**: Consulta novedades, busca nuevas versiones desde la app y elige cómo ver el Mensaje del Día (*Siempre*, *Solo al actualizarse* o *Nunca*).
-5. **Usarla en Modo Claro u Oscuro**: Cambia la apariencia entre Claro, Oscuro o el tema de tu teléfono, con total tranquilidad aunque no tengas conexión a Internet.
+1. **Gestión de tareas**: Alta con validación de título obligatorio, notas opcionales, búsqueda instantánea, filtros por estado y barra de progreso.
+2. **Recordatorios puntuales y periódicos**: Programación por fecha/hora y repeticiones automáticas por minutos, horas, días, semanas o meses, con restauración automática tras reiniciar el dispositivo.
+3. **Copias de seguridad portables**: Exportación e importación en archivo único `.json` autoverificable, compatible también con paquetes `.zip` y archivos `tasks.json` de versiones anteriores.
+4. **Actualizaciones y Mensaje del Día**: Verificación contra `delraf.net` con historial acumulativo de novedades renderizado desde Markdown y preferencias configurables de avisos.
+5. **Apariencia personalizable**: Soporte para Modo Claro, Modo Oscuro y tema del sistema.
 
 ---
 
@@ -23,23 +23,20 @@
 
 ---
 
-## Guías y Documentación (`docs/`)
+## Documentación del Proyecto (`docs/`)
 
-### Para Usuarios (`docs/usuario/`)
-* [`docs/usuario/MANUAL_DE_USUARIO.md`](./docs/usuario/MANUAL_DE_USUARIO.md): Guía sencilla paso a paso para usar todas las funciones.
+### Documentación de Usuario (`docs/usuario/`)
+* [`docs/usuario/MANUAL_DE_USUARIO.md`](./docs/usuario/MANUAL_DE_USUARIO.md): Guía de instalación y uso paso a paso.
 * [`docs/usuario/CHANGELOG.md`](./docs/usuario/CHANGELOG.md): Historial acumulativo de novedades y mejoras por versión.
-* [`docs/usuario/POLITICA_DE_PRIVACIDAD.md`](./docs/usuario/POLITICA_DE_PRIVACIDAD.md): Cómo cuidamos tus datos y privacidad.
-* [`docs/usuario/TERMINOS_Y_CONDICIONES.md`](./docs/usuario/TERMINOS_Y_CONDICIONES.md): Condiciones de uso de la aplicación.
+* [`docs/usuario/POLITICA_DE_PRIVACIDAD.md`](./docs/usuario/POLITICA_DE_PRIVACIDAD.md): Tratamiento local de datos, permisos y copias de seguridad.
+* [`docs/usuario/TERMINOS_Y_CONDICIONES.md`](./docs/usuario/TERMINOS_Y_CONDICIONES.md): Condiciones generales de uso de la aplicación.
 
-### Para el Equipo Técnico (`docs/tecnico/`)
-* [`docs/tecnico/ARQUITECTURA_Y_CONTEXTO.md`](./docs/tecnico/ARQUITECTURA_Y_CONTEXTO.md): Arquitectura MVVM + Repository, módulos y cumplimiento.
-* [`docs/tecnico/REQUERIMIENTOS_Y_STACK.md`](./docs/tecnico/REQUERIMIENTOS_Y_STACK.md): Entorno, librerías, R8 y comandos de compilación.
-* [`docs/tecnico/GUIA_TECNICA.md`](./docs/tecnico/GUIA_TECNICA.md): Guía de desarrollo en Kotlin, patrones de diseño, Room v2, AlarmManager, red y respaldos.
-* [`docs/tecnico/ESPECIFICACION_SERVIDOR_DELRAF.md`](./docs/tecnico/ESPECIFICACION_SERVIDOR_DELRAF.md): Contrato de archivos para `delraf.net` (`update.json`, `changelog.md`, `motd.json`) y matriz de pruebas.
-* [`docs/tecnico/EQUIPO_Y_ROLES.md`](./docs/tecnico/EQUIPO_Y_ROLES.md): Roles, justificación y temario de cada integrante.
-
-### Presentación (`docs/presentacion/`)
-* [`docs/presentacion/CONTENIDO_SLIDES.md`](./docs/presentacion/CONTENIDO_SLIDES.md): Contenido completo para los Slides #2 al #8.
+### Documentación Técnica (`docs/tecnico/`)
+* [`docs/tecnico/ARQUITECTURA_Y_CONTEXTO.md`](./docs/tecnico/ARQUITECTURA_Y_CONTEXTO.md): Arquitectura MVVM + Repository, módulos y matriz de cumplimiento.
+* [`docs/tecnico/REQUERIMIENTOS_Y_STACK.md`](./docs/tecnico/REQUERIMIENTOS_Y_STACK.md): Entorno, librerías, R8, firma Release y comandos de compilación.
+* [`docs/tecnico/GUIA_TECNICA.md`](./docs/tecnico/GUIA_TECNICA.md): Guía de implementación en Kotlin, patrones de diseño, Room v2, AlarmManager, red y respaldos.
+* [`docs/tecnico/ESPECIFICACION_SERVIDOR_DELRAF.md`](./docs/tecnico/ESPECIFICACION_SERVIDOR_DELRAF.md): Contrato de archivos y endpoints en `delraf.net` (`update.json`, `changelog.md`, `motd.json`) y matriz de pruebas.
+* [`docs/tecnico/EQUIPO_Y_ROLES.md`](./docs/tecnico/EQUIPO_Y_ROLES.md): Distribución de roles, alcance técnico y contribuciones del equipo en el proyecto.
 
 ---
 
@@ -55,12 +52,3 @@
 # Instalar en dispositivo conectado por ADB
 .\gradlew.bat installRelease
 ```
-
----
-
-## Equipo de Desarrollo
-
-* **De los Reyes Faz Angel** — Desarrollador / Programador Principal
-* **Hurtado Pérez Rodrigo Daniel** — Arquitecto de Software
-* **Martínez Gutiérrez Carolina** — Auditora de Base de Datos
-* **Pérez Flores Zayda Yareth** — Auditora y Tester de UI/UX
