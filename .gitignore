@@ -41,3 +41,6 @@ Desktop.ini
 .env
 .env.deploy
 context.md
+
+# Mockups temporales de presentacion
+temp_mockups/
